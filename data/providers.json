@@ -1575,8 +1575,383 @@
       "verified": true,
       "phone": "(860) 409-9000",
       "address": "320 West Main Street, Avon, CT 06001",
-      "lat": 41.814590,
+      "lat": 41.81459,
       "lng": -72.858849
+    },
+    {
+      "id": "craftmd-aesthetics-wellness-matthew-andersen-phoenix-az",
+      "doctor": "Matthew Andersen",
+      "practice": "CraftMD Aesthetics/Wellness",
+      "city": "Phoenix",
+      "state": "AZ",
+      "phone": "(602) 584-8883",
+      "website": "https://www.drcraft.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 33.448437,
+      "lng": -112.074141,
+      "verified": true
+    },
+    {
+      "id": "refresh-your-beauty-leonel-calderon-miami-fl",
+      "doctor": "Leonel Calderon",
+      "practice": "Refresh Your Beauty",
+      "city": "Miami",
+      "state": "FL",
+      "phone": "(305) 810-9991",
+      "website": "https://www.refreshyourbeauty.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 25.774157,
+      "lng": -80.193597,
+      "verified": true
+    },
+    {
+      "id": "cosmetic-surgical-arts-and-medspa-michell-cohn-oklahoma-city-ok",
+      "doctor": "Michell Cohn",
+      "practice": "Cosmetic Surgical Arts and Medspa",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "phone": "(405) 607-1333",
+      "website": "https://cosmeticsurgicalartsokc.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 35.472989,
+      "lng": -97.517054,
+      "verified": true
+    },
+    {
+      "id": "restoration-medspa-marisa-faircloth-winston-salem-nc",
+      "doctor": "Marisa Faircloth",
+      "practice": "Restoration MedSpa",
+      "city": "Winston-Salem",
+      "state": "NC",
+      "phone": "(336) 999-8295",
+      "website": "https://restorationmedspa.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 36.099813,
+      "lng": -80.244052,
+      "verified": true
+    },
+    {
+      "id": "pure-skin-palm-beach-faith-finoli-west-palm-beach-fl",
+      "doctor": "Faith Finoli",
+      "practice": "Pure Skin Palm Beach",
+      "city": "West Palm Beach",
+      "state": "FL",
+      "phone": "(561) 346-0833",
+      "website": "https://www.pureskinpalmbeach.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 26.715364,
+      "lng": -80.053294,
+      "verified": true
+    },
+    {
+      "id": "kevin-r-hanz-md-kevin-hanz-dallas-tx",
+      "doctor": "Kevin Hanz",
+      "practice": "Kevin R. Hanz, MD",
+      "city": "Dallas",
+      "state": "TX",
+      "phone": "(214) 908-3633",
+      "website": "https://drkevinhanz.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 32.776272,
+      "lng": -96.796856,
+      "verified": true
+    },
+    {
+      "id": "south-shore-cosmetic-surgeons-ali-hassan-plainview-ny",
+      "doctor": "Ali Hassan",
+      "practice": "South Shore Cosmetic Surgeons",
+      "city": "Plainview",
+      "state": "NY",
+      "phone": "(516) 678-4451",
+      "website": "https://thesouthshorecosmeticsurgeons.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 40.783461,
+      "lng": -73.473884,
+      "verified": true
+    },
+    {
+      "id": "selah-aesthetics-and-wellness-lauren-hodge-columbus-ga",
+      "doctor": "Lauren Hodge",
+      "practice": "Selah Aesthetics and Wellness",
+      "city": "Columbus",
+      "state": "GA",
+      "phone": "(706) 810-5525",
+      "website": "https://www.selahaw.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 32.461071,
+      "lng": -84.988045,
+      "verified": true
+    },
+    {
+      "id": "melluna-whole-body-health-and-aesthetics-diana-kavanagh-wilton-ct",
+      "doctor": "Diana Kavanagh",
+      "practice": "Melluna Whole Body Health & Aesthetics",
+      "city": "Wilton",
+      "state": "CT",
+      "phone": "(203) 520-3546",
+      "website": "https://www.melluna.net/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 41.195374,
+      "lng": -73.437899,
+      "verified": true
+    },
+    {
+      "id": "linda-lea-np-cnp-linda-lea-oklahoma-city-ok",
+      "doctor": "Linda Lea",
+      "practice": "Linda Lea, NP-CNP",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "phone": "(405) 607-1333",
+      "website": "https://cosmeticsurgicalartsokc.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 35.472989,
+      "lng": -97.517054,
+      "verified": true
+    },
+    {
+      "id": "aspire-plastic-surgery-brian-lee-fort-wayne-in",
+      "doctor": "Brian Lee",
+      "practice": "Aspire Plastic Surgery",
+      "city": "Fort Wayne",
+      "state": "IN",
+      "phone": "(260) 200-6013",
+      "website": "https://www.aspireplasticsurgery.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 41.07999,
+      "lng": -85.138601,
+      "verified": true
+    },
+    {
+      "id": "great-neck-medical-spa-deborah-marciano-great-neck-ny",
+      "doctor": "Deborah Marciano",
+      "practice": "Great Neck Medical Spa",
+      "city": "Great Neck",
+      "state": "NY",
+      "phone": "(516) 439-5075",
+      "website": "https://www.greatneckmedicalspa.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 40.80292,
+      "lng": -73.736018,
+      "verified": true
+    },
+    {
+      "id": "5th-avenue-plastic-surgery-miguel-mascaro-delray-beach-fl",
+      "doctor": "Miguel Mascaro",
+      "practice": "5th Avenue Plastic Surgery",
+      "city": "Delray Beach",
+      "state": "FL",
+      "phone": "(561) 462-5975",
+      "website": "https://5thavenueplasticsurgery.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 26.461462,
+      "lng": -80.07282,
+      "verified": true
+    },
+    {
+      "id": "4beauty-medspa-constantino-mendieta-miami-fl",
+      "doctor": "Constantino Mendieta",
+      "practice": "4Beauty Medspa",
+      "city": "Miami",
+      "state": "FL",
+      "phone": "(786) 224-7938",
+      "website": "https://www.4beautymedspa.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 25.774157,
+      "lng": -80.193597,
+      "verified": true
+    },
+    {
+      "id": "the-clinic-for-medical-aesthetics-gregory-mesna-st-louis-park-mn",
+      "doctor": "Gregory Mesna",
+      "practice": "The Clinic for Medical Aesthetics",
+      "city": "St. Louis Park",
+      "state": "MN",
+      "phone": "(763) 205-4718",
+      "website": "https://www.theclinicmn.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 44.947573,
+      "lng": -93.356902,
+      "verified": true
+    },
+    {
+      "id": "candeo-clinic-abby-nasternak-gilbert-az",
+      "doctor": "Abby Nasternak",
+      "practice": "Candeo Clinic",
+      "city": "Gilbert",
+      "state": "AZ",
+      "phone": "(480) 256-9692",
+      "website": "https://candeoclinic.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 33.352763,
+      "lng": -111.789037,
+      "verified": true
+    },
+    {
+      "id": "pure-skin-palm-beach-brittany-pangerl-west-palm-beach-fl",
+      "doctor": "Brittany Pangerl",
+      "practice": "Pure Skin Palm Beach",
+      "city": "West Palm Beach",
+      "state": "FL",
+      "phone": "(561) 346-0833",
+      "website": "https://www.pureskinpalmbeach.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 26.715364,
+      "lng": -80.053294,
+      "verified": true
+    },
+    {
+      "id": "kmp-aesthetics-kevan-petterson-seattle-wa",
+      "doctor": "Kevan Petterson",
+      "practice": "KMP Aesthetics",
+      "city": "Seattle",
+      "state": "WA",
+      "phone": "(206) 622-6444",
+      "website": "https://www.kmpaesthetics.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 47.603832,
+      "lng": -122.330062,
+      "verified": true
+    },
+    {
+      "id": "silhouette-surgical-spa-jeffrey-ptak-scottsdale-az",
+      "doctor": "Jeffrey Ptak",
+      "practice": "Silhouette Surgical Spa",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "phone": "(480) 451-9220",
+      "website": "https://www.doctorptak.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 33.596703,
+      "lng": -111.891019,
+      "verified": true
+    },
+    {
+      "id": "lr-aesthetics-medical-spa-leonardo-ricardo-naples-fl",
+      "doctor": "Leonardo Ricardo",
+      "practice": "LR Aesthetics Medical Spa",
+      "city": "Naples",
+      "state": "FL",
+      "phone": "(239) 529-6173",
+      "website": "https://lraestheticsnaples.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 26.142198,
+      "lng": -81.794294,
+      "verified": true
+    },
+    {
+      "id": "delmar-aesthetics-simona-silvestri-palm-city-fl",
+      "doctor": "Simona Silvestri",
+      "practice": "DelMar Aesthetics",
+      "city": "Palm City",
+      "state": "FL",
+      "phone": "(772) 233-6206",
+      "website": "https://www.delmarbeauty.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 27.171392,
+      "lng": -80.284222,
+      "verified": true
+    },
+    {
+      "id": "neinstein-plastic-surgery-anna-steve-new-york-ny",
+      "doctor": "Anna Steve",
+      "practice": "Neinstein Plastic Surgery",
+      "city": "New York",
+      "state": "NY",
+      "phone": "(212) 249-0949",
+      "website": "https://neinsteinplasticsurgery.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 40.712728,
+      "lng": -74.006015,
+      "verified": true
+    },
+    {
+      "id": "templum-aesthetics-and-wellness-margaret-stewart-kirkland-wa",
+      "doctor": "Margaret Stewart",
+      "practice": "Templum Aesthetics and Wellness",
+      "city": "Kirkland",
+      "state": "WA",
+      "phone": "(425) 270-1447",
+      "website": "https://templumaw.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 47.676538,
+      "lng": -122.207077,
+      "verified": true
+    },
+    {
+      "id": "evolutionmd-cesar-velilla-miramar-fl",
+      "doctor": "Cesar Velilla",
+      "practice": "EvolutionMD",
+      "city": "Miramar",
+      "state": "FL",
+      "phone": "(954) 367-7984",
+      "website": "https://evolutionmd.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 25.987314,
+      "lng": -80.232271,
+      "verified": true
+    },
+    {
+      "id": "charles-wallace-md-plastic-surgery-charles-wallace-dallas-tx",
+      "doctor": "Charles Wallace",
+      "practice": "Charles Wallace MD Plastic Surgery",
+      "city": "Dallas",
+      "state": "TX",
+      "phone": "(972) 380-7090",
+      "website": "https://www.drcharleswallace.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 32.776272,
+      "lng": -96.796856,
+      "verified": true
     }
   ]
 }
