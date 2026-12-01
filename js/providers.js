@@ -17,7 +17,7 @@ const DATA_URL = new URL('../data/providers.json?v=20261130t', import.meta.url).
 let keyPromise;
 function mapsKey() {
   if (!keyPromise) {
-    keyPromise = import('./maps-key.js')
+    keyPromise = import('./maps-key.js?v=20261201a')
       .then((mod) => String(mod.GOOGLE_MAPS_KEY || '').trim())
       .catch(() => '');
   }

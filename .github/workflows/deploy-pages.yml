@@ -23,6 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Write the Google Maps key
+        env:
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+        run: python3 -c "import os; open('js/maps-key.js','w').write('export const GOOGLE_MAPS_KEY = %r\n' % os.environ['GOOGLE_MAPS_KEY'])"
       - name: Stage public site files
         run: |
           rsync -a --delete \

@@ -1024,7 +1024,7 @@ function boot() {
   initContactForm();
   initClubForm();
 
-  import('./providers.js?v=20261202c')
+  import('./providers.js?v=20261201a')
     .then(m => m.initProviders())
     .catch(() => {});
 }
