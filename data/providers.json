@@ -1178,7 +1178,8 @@
       "verified": true,
       "address": "1401 Avocado Avenue, Suite 803, Newport Beach, CA 92660",
       "lat": 33.612516,
-      "lng": -117.870686
+      "lng": -117.870686,
+      "phone": "(949) 644-1400"
     },
     {
       "id": "aesthetic-center-for-plastic-surgery-medspa-christy-craig-houston-tx",
@@ -1209,7 +1210,8 @@
       "verified": true,
       "address": "10330 Friars Road, Suite 119, San Diego, CA 92120",
       "lat": 32.791226,
-      "lng": -117.100882
+      "lng": -117.100882,
+      "phone": "(619) 202-7676"
     },
     {
       "id": "doft-plastic-surgery-melissa-doft-new-york-ny",
@@ -1368,7 +1370,8 @@
       "verified": true,
       "address": "720 Forest Ave, Staten Island, NY 10310",
       "lat": 40.629102,
-      "lng": -74.113145
+      "lng": -74.113145,
+      "phone": "(631) 315-3883"
     },
     {
       "id": "advanced-image-med-spa-jennessa-iannitelli-glendale-az",
