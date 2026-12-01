@@ -1,0 +1,1029 @@
+/* ==========================================================
+   chrome.css — fixes for the shared header, menu, and footer
+   drawn by js/chrome.js, plus the top of every subpage.
+   Loaded last on every page.
+   ========================================================== */
+
+/* The open menu locks scrolling. chrome.js puts the scrollbar's width
+   back as padding, so the page doesn't jump sideways. */
+html.nav-open, body.nav-open { overflow: hidden; }
+html.nav-open body,
+html.nav-open .site-header { padding-right: var(--scrollbar-w, 0px); }
+
+/* Menu sheet: starts under the header, scrolls when the window is short. */
+.mobile-nav {
+  justify-content: flex-start;
+  gap: clamp(1rem, 3svh, 2rem);
+  padding: calc(var(--site-header-h) + clamp(1rem, 4svh, 2.5rem)) var(--gutter) clamp(1.5rem, 5svh, 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max);
+  margin: auto auto 0;
+}
+.mobile-nav .mobile-nav-links a {
+  font-size: var(--type-h2);
+  line-height: var(--lead-subhead);
+  padding-block: clamp(0.3rem, 1.1svh, 0.55rem);
+}
+.mobile-nav .mobile-nav-links a[aria-current="page"] { color: var(--accent); }
+.mobile-nav .mobile-nav-cta {
+  align-self: flex-start;
+  width: auto;
+  margin: 0 auto auto max(0px, calc((100% - var(--max)) / 2));
+  padding: 0.95rem 1.5rem;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  line-height: 1;
+  color: #002b63;
+}
+.mobile-nav .mobile-nav-cta:hover { color: #002b63; }
+
+/* Current page in the footer uses the same orange as the landscape nav. */
+
+/* Subpages: the first block clears the fixed header; sections size naturally (including on mobile/portrait). */
+.subpage > section:first-child { padding-top: calc(var(--site-header-h) + clamp(2.5rem, 8svh, 5.5rem)); }
+main#main.subpage > section { min-height: 0; }
+main#main.subpage > section:last-child {
+  min-height: 0;
+  padding-bottom: clamp(2.5rem, 5svh, 3.75rem);
+}
+.subpage-close { text-align: center; }
+.subpage-close .ex-sign { margin-top: 0; }
+.brief-section.subpage-close p.subpage-close-cta { margin-top: clamp(2.75rem, 6svh, 4rem); display: flex; justify-content: center; }
+
+/* ---------- Header bar (was in brief.css and layout.css) ---------- */
+.header-nav { gap: clamp(1rem, 1.8vw, 1.85rem); }
+.mobile-nav-links a { box-shadow: inset 0 -1px 0 rgba(246, 241, 234, 0.2); }
+.mobile-nav-links a:last-child { box-shadow: none; }
+.header-nav a { letter-spacing: 0.11em; font-size: var(--type-label); }
+
+/* Navy type only while the bar sits on the hero video. Everywhere else it stays cream. */
+.site-header.is-over-light:not(.is-stuck) {
+  color: #002b63;
+}
+.site-header.is-over-light:not(.is-stuck) .header-nav a {
+  opacity: 1;
+}
+
+/* The burger is the fallback when the links do not fit, not when the window is merely tall. */
+
+/* Footer uses the same frosted glass and cream type as the contact form. */
+.site-footer {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  color: #f6f1ea;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+  border: 0;
+}
+.site-footer .wrap {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-block: 1.25rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  padding-bottom: 1.15rem;
+  align-items: start;
+}
+.footer-brand {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+.footer-brand img {
+  width: 228px;
+  height: auto;
+}
+.footer-tagline {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  letter-spacing: var(--track-heading);
+  font-size: var(--type-h2);
+  line-height: 1.15;
+  color: #f6f1ea;
+  text-wrap: pretty;
+}
+.footer-tagline span { display: inline; font-style: italic; color: #fd893c; }
+.footer-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr);
+  gap: 1.25rem 1.75rem;
+  align-items: start;
+}
+.footer-tagline .tm { font-size: 0.45em; vertical-align: super; margin-left: 0.06em; color: inherit; font-family: var(--font-sans); font-style: normal; }
+.footer-col h3 {
+  margin-bottom: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  color: rgba(246, 241, 234, 0.7);
+}
+.footer-col a {
+  position: relative;
+  width: fit-content;
+  padding-block: 0.22rem;
+  font-size: var(--type-small);
+  line-height: var(--lead-small);
+  color: #f6f1ea;
+}
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.12rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.footer-col a:hover { color: #f6f1ea; }
+.footer-col a.is-current,
+.footer-col a[aria-current="page"] { color: #fd893c; }
+.footer-col a:hover::after,
+.footer-col a.is-current::after,
+.footer-col a[aria-current="page"]::after { transform: scaleX(1); }
+.footer-cols .footer-col:first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: 1.25rem;
+  align-content: start;
+}
+.footer-cols .footer-col:first-child h3 { grid-column: 1 / -1; grid-row: 1; }
+.footer-cols .footer-col:nth-child(2) {
+  display: block;
+}
+.footer-cols .footer-col:nth-child(2) a { display: block; }
+.footer-bottom {
+  padding-top: 0.85rem;
+  gap: 0.35rem 1.25rem;
+  font-size: var(--type-caption);
+  line-height: var(--lead-small);
+  color: rgba(246, 241, 234, 0.7);
+}
+
+@media (max-width: 52rem) {
+  .footer-top { grid-template-columns: 1fr; gap: 1.15rem; }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+  .footer-brand img { width: 148px; flex: none; }
+  .footer-tagline { font-size: clamp(1.25rem, 4vw, 1.65rem); max-width: none; flex: 1; }
+}
+
+@media (max-width: 36rem) {
+  .footer-cols { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .footer-cols .footer-col:first-child { column-gap: 0.75rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* The jar stays on the contact section. The footer is its own band on the blue field. */
+.contact-stage { background: none; }
+.contact-stage > section#contact {
+  background-color: #001a42;
+  background-image:
+    linear-gradient(110deg, rgba(0, 26, 66, 0.58) 0%, rgba(0, 26, 66, 0.22) 55%, rgba(0, 26, 66, 0.45) 100%),
+    url("../img/product/jar-plate%20copy%202.jpg?v=20261201b");
+  background-repeat: no-repeat;
+  background-size: 134vw auto;
+  background-position: -30vw center;
+}
+main#main > section#contact,
+.contact-stage > section#contact {
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--site-header-h));
+  height: auto;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow: visible;
+  padding-block: clamp(2rem, 5svh, 3.5rem) clamp(1.25rem, 3svh, 2rem);
+}
+#contact {
+  position: relative;
+  overflow: visible;
+  min-height: calc(100svh - var(--site-header-h));
+  margin-bottom: 0;
+}
+#contact + .site-footer,
+main + .site-footer,
+.contact-stage > .site-footer {
+  margin-top: 0;
+}
+.contact-stage > .site-footer {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+}
+#contact .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(20rem, 32rem);
+  justify-items: stretch;
+  align-items: start;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+#contact .contact-aside {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+#contact .contact-card { grid-column: 2; grid-row: 1; width: 100%; }
+#contact .contact-address { grid-column: 2; grid-row: 2; }
+@media (max-aspect-ratio: 1/1) {
+  #contact .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  #contact .contact-aside,
+  #contact .contact-card,
+  #contact .contact-address { grid-column: 1; grid-row: auto; }
+  #contact .contact-layout h2.contact-perk { margin-bottom: 1.25rem; font-size: var(--type-h2); max-width: 14ch; }
+}
+#contact .contact-layout h2:not(.contact-perk) {
+  max-width: none;
+  text-wrap: wrap;
+}
+#contact .contact-layout h2.contact-perk {
+  max-width: 12ch;
+  font-size: var(--type-statement);
+}
+#contact .contact-layout h2 br { display: block; }
+#contact .contact-perk {
+  margin: 0;
+  max-width: 12ch;
+  color: #fd893c;
+  font-size: var(--type-statement);
+  line-height: var(--lead-display);
+  text-wrap: balance;
+}
+#contact .contact-perk .serif-italic {
+  display: inline;
+  white-space: normal;
+  font-size: inherit;
+  color: inherit;
+}
+#contact .contact-card,
+#contact .contact-card-title,
+#contact .contact-form-label,
+#contact .contact-form-input,
+#contact .contact-address strong {
+  color: #f6f1ea;
+}
+#contact .contact-card {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 0;
+  box-shadow: none;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+#contact .contact-card-title {
+  margin: 0;
+  max-width: none;
+  color: #f6f1ea;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: wrap;
+}
+#contact .contact-role {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+#contact .contact-role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+#contact .contact-role-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid rgba(246, 241, 234, 0.7) !important;
+  background: transparent;
+  color: #f6f1ea;
+  font-size: var(--type-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#contact .contact-role-options label:has(input:checked) {
+  background: #fff;
+  border-color: #fff !important;
+  color: #1c2f55;
+}
+#contact .contact-role-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+#contact .contact-form-split { gap: 1.15rem 1.5rem; }
+#contact .contact-form-row { gap: 0.3rem; }
+#contact .contact-form-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(246, 241, 234, 0.7);
+}
+#contact .contact-form-input,
+#contact select.contact-form-input {
+  color: #f6f1ea;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(246, 241, 234, 0.5);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.8rem 0.85rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+#contact select.contact-form-input {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, #f6f1ea 50%), linear-gradient(135deg, #f6f1ea 50%, transparent 50%);
+  background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+#contact .contact-form-textarea { min-height: 4.25rem; }
+#contact .contact-form-input::placeholder { color: rgba(246, 241, 234, 0.45); }
+#contact .contact-form-input:hover {
+  border-color: rgba(246, 241, 234, 0.85);
+}
+#contact .contact-form-input:focus {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: #fd893c;
+  box-shadow: 0 0 0 1px #fd893c;
+  outline: 0;
+}
+.btn {
+  font-family: var(--font-sans);
+  font-size: var(--type-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+#contact .contact-card .btn {
+  width: 100%;
+  justify-self: stretch;
+  margin-top: 0.35rem;
+  padding: 0.85rem 1.4rem;
+  background: #fd893c;
+  color: #002b63;
+}
+#contact .contact-card .btn:hover { background: #ff9b57; color: #002b63; }
+#contact .contact-form-error { color: #fd893c; }
+
+/* FAQ: match contact frosted glass + cream type + clear hierarchy. */
+body[data-page="faq"] #faq {
+  padding-top: clamp(6rem, 11svh, 7.5rem);
+}
+#faq .faq-layout {
+  color: #f6f1ea;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+#faq .faq-rail {
+  display: grid;
+  gap: 0.75rem;
+  padding-bottom: 0;
+}
+#faq #faq-title {
+  color: #f6f1ea;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-title);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+#faq #faq-title .serif-italic { color: #fd893c; }
+#faq .faq-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-md);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #f6f1ea;
+}
+#faq .faq-intro {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: rgba(246, 241, 234, 0.78);
+  max-width: 58ch;
+}
+#faq .faq-list { color: #f6f1ea; }
+#faq .faq-group + .faq-group { margin-top: 2rem; }
+#faq .faq-group-head {
+  padding: 0 0 0.65rem;
+  box-shadow: inset 0 -1px 0 rgba(253, 137, 60, 0.45);
+}
+#faq .faq-group-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--type-h3);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fd893c;
+}
+#faq .faq-item {
+  box-shadow: inset 0 -1px 0 rgba(246, 241, 234, 0.16);
+}
+#faq .faq-group .faq-item:last-child { box-shadow: none; }
+#faq .faq-q {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #f6f1ea;
+  padding-block: 1.05rem;
+}
+#faq .faq-q:hover,
+#faq .faq-link { color: #fd893c; }
+#faq .faq-link { text-decoration: underline; text-underline-offset: 3px; }
+#faq .faq-a p {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  line-height: 1.65;
+  color: rgba(246, 241, 234, 0.82);
+  max-width: 64ch;
+}
+#faq .faq-q i::before,
+#faq .faq-q i::after { background: #f6f1ea; }
+#faq .faq-q:hover i::before,
+#faq .faq-q:hover i::after { background: #fd893c; }
+
+/* Shared hero frosted glass + cream type: gallery cards, lightbox, comparison table, provider shell, notes. */
+.case,
+.pt-table,
+.note {
+  color: #f6f1ea;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+}
+.case-region { color: #fd893c; }
+.case-title { color: #f6f1ea; }
+.case-credit,
+.case-empty { color: rgba(246, 241, 234, 0.75); }
+.filter-rail button {
+  background: var(--glass-fill);
+  color: #f6f1ea;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.filter-rail button[aria-selected="true"],
+.filter-rail button.is-active {
+  background: #fd893c;
+  color: #002b63;
+}
+.lightbox {
+  background: rgba(0, 22, 56, 0.84);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #f6f1ea;
+}
+.lightbox-figure {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background: #263252;
+}
+.lightbox-meta,
+.lightbox-meta strong { color: #f6f1ea; }
+.lightbox-close {
+  background: var(--glass-fill);
+  color: #f6f1ea;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.lightbox-close:hover { background: #fd893c; color: #002b63; }
+
+.pt-table {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+.pt-table tbody tr {
+  box-shadow: inset 0 1px 0 rgba(246, 241, 234, 0.16);
+}
+.pt-table-pick button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f6f1ea;
+}
+.pt-table-pick button[aria-selected="true"] {
+  background: #fd893c;
+  color: #002b63;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  #providers {
+    height: auto;
+    min-height: calc(100svh - 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(4rem, 9svh, 6rem) clamp(2.5rem, 6svh, 4rem);
+  }
+  #providers > .wrap { height: auto; }
+  #providers .providers-head {
+    gap: 1.5rem 2.5rem;
+    margin-bottom: clamp(1.75rem, 4svh, 2.75rem);
+  }
+  #providers .provider-lead { margin-top: 0.5rem; }
+  #providers .provider-shell {
+    flex: none;
+    grid-template-columns: minmax(0, 1.3fr) minmax(23.5rem, 0.82fr);
+    height: clamp(29rem, 62svh, 34rem);
+  }
+}
+
+/* Keep the homepage films in their sections. A fixed video inside a clipped
+   section never paints its first frame in Safari, and the browser floats it
+   in the corner instead. */
+
+/* Homepage block between the two videos: left-aligned copy + large un-cropped B&A */
+.between-videos {
+  padding-block: clamp(3rem, 8svh, 5.5rem);
+}
+.between-grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  container-type: inline-size;
+}
+@media (min-aspect-ratio: 1/1) {
+  .between-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+.between-copy {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+.between-copy .h2 {
+  margin: 0;
+  color: #f6f1ea;
+}
+.between-copy .serif-italic { color: #fd893c; }
+.between-copy strong,
+.reframe-film strong { color: var(--flame); }
+.between-copy p {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--lead-body);
+  color: rgba(246, 241, 234, 0.86);
+  max-width: 48ch;
+}
+.between-copy .hero-find-sub {
+  font-size: var(--type-caption);
+  color: #f6f1ea;
+}
+.between-copy .hero-find-sub a {
+  color: #fff;
+  font-weight: var(--weight-strong);
+}
+.between-copy .hero-find-sub a:hover { color: #fd893c; }
+.between-ba {
+  margin: 0;
+  width: 100%;
+}
+.between-ba .compare {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 2;
+}
+/* Angie full-face: eyes share one line. After is scaled about the midline so the mouth matches. */
+.align-angie .compare-before { object-position: center 57.8%; }
+.align-angie .compare-after {
+  object-position: center 43.4%;
+  transform: scale(1.147);
+  transform-origin: 44.4% 42%;
+  /* Clip is in pre-transform space; keep the wipe edge on --pos after the scale. */
+  clip-path: inset(0 0 0 calc(44.4% + (var(--pos) - 44.4%) / 1.147));
+}
+.between-ba figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--type-caption);
+  color: rgba(246, 241, 234, 0.72);
+}
+@media (max-aspect-ratio: 1/1) {
+  .between-videos { padding-block: clamp(2rem, 5svh, 3rem); }
+  .between-grid { gap: 1.5rem; }
+  .between-copy { text-align: center; justify-items: center; }
+  #face-time .between-copy { text-align: left; justify-items: start; }
+  .between-copy p { max-width: none; }
+  .between-ba .compare { aspect-ratio: 4 / 3; }
+  .between-ba .compare .compare-before { object-position: center 62.6%; }
+  .between-ba .compare .compare-after {
+    object-position: center 46.2%;
+    transform-origin: 44.4% 40%;
+  }
+  .between-ba figcaption { text-align: center; }
+}
+
+/* Text navigation, same as the hero line: Patients · Results · FAQ */
+.arrow-link {
+  display: inline;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+  line-height: var(--lead-small);
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
+}
+.arrow-link span { display: none; }
+.arrow-link:hover {
+  gap: 0;
+  color: #fd893c;
+  background: none;
+  transform: none;
+}
+.subpage-close-cta .btn {
+  background: #fd893c;
+  color: #002b63;
+  text-decoration: none;
+}
+.subpage-close-cta .btn:hover {
+  background: #ff9b57;
+  color: #002b63;
+}
+.ex-links { gap: 0.35rem 0.85rem; }
+
+#contact .contact-address {
+  margin: 0.7rem 0 0;
+  font-style: normal;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--lead-small);
+  letter-spacing: 0;
+  color: #f6f1ea;
+}
+#contact .contact-address strong {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+  color: #f6f1ea;
+}
+#contact .contact-address strong::after,
+#contact .contact-address .addr-place::after,
+#contact .contact-address .addr-mail::after {
+  content: " \00b7 ";
+  font-weight: var(--weight-body);
+}
+#contact .contact-address a {
+  color: #fff;
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+#contact .contact-address a:hover { color: #fd893c; }
+
+/* Phone: one column, title then the form. The desktop statement size
+   and the portrait rule that shrinks every paragraph were fighting. */
+@media (max-aspect-ratio: 1/1) {
+  main#main > section#contact,
+  .contact-stage > section#contact,
+  #contact {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding-block: 1.5rem 2.25rem;
+    background-size: cover;
+    background-position: 62% 30%;
+  }
+  #contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+  #contact .contact-aside { display: contents; }
+  #contact .contact-layout h2.contact-perk {
+    grid-row: 1;
+    max-width: 11ch;
+    margin: 0;
+    font-size: var(--type-h2);
+    line-height: 1.02;
+  }
+  #contact .contact-card { grid-row: 2; padding: 1.15rem 1rem; gap: 0.85rem; }
+  #contact .contact-layout p.contact-card-title {
+    font-size: var(--type-h3);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  #contact .contact-address { grid-row: 3; margin-top: 0.15rem; }
+  #contact .contact-form-split { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  #contact .contact-form-input,
+  #contact select.contact-form-input { font-size: 1rem; }
+}
+
+/* No frames. The heavier top edge was the glass highlight. */
+body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style, .gm-style *, .ld-marker, .hero, .hero *, .contact-form-input)) {
+  border: 0 !important;
+  outline: 0;
+}
+
+/* The provider list is one frosted panel, same glass as the contact card.
+   Rows are separated by hairlines. No photo behind the list. */
+#providers .provider-shell {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none;
+}
+#providers .provider-list,
+#provider-list {
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: none;
+  padding: 0;
+}
+#providers article.provider-item,
+#providers .provider-item {
+  margin: 0;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(246, 241, 234, 0.35) !important;
+  color: #f6f1ea;
+}
+#providers .provider-item:last-child { border-bottom: 0 !important; }
+#providers article.provider-item:hover,
+#providers article.provider-item.is-active,
+#providers .provider-item:hover,
+#providers .provider-item.is-active {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+#providers .provider-item .p-name,
+#providers .provider-item .p-place,
+#providers .provider-item .p-where,
+#providers .provider-item .p-phone {
+  color: #f6f1ea !important;
+}
+
+@media (min-width: 60rem) {
+  .sf-sites:has(> .sf-site:only-child) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.between-copy .h3 {
+  margin: 0.75rem 0 0;
+  color: #f6f1ea;
+}
+.lesson-photo {
+  margin: 0;
+  /* Same height as the full-face compare above: that compare fills this column at 4/3 when the sections stack. */
+  width: calc(100cqi * 3 / 4);
+  justify-self: center;
+}
+.lesson-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.lesson-photo h3 {
+  margin: 0 0 0.7rem;
+  font-size: var(--type-h4);
+  letter-spacing: var(--track-label);
+  color: #f6f1ea;
+}
+.lesson-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--type-caption);
+  color: rgba(246, 241, 234, 0.72);
+}
+@media (min-aspect-ratio: 1/1) {
+  .lesson-photo {
+    /* Column is 1.15fr of (grid − gap). The compare is that wide at 3/2, so its height is the column × 2/3. */
+    width: calc((100cqi - clamp(1.75rem, 4vw, 3.5rem)) * 1.15 / 3);
+    justify-self: end;
+  }
+  #face-time .between-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 1rem;
+  }
+  #face-time .between-copy:first-child { grid-column: 1; grid-row: 1; }
+  #face-time .lesson-photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  #face-time .between-copy:last-child { grid-column: 1; grid-row: 2; }
+  #face-time .between-copy p { max-width: none; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .lesson-photo { justify-self: center; }
+  .lesson-photo h3,
+  .lesson-photo figcaption { text-align: center; }
+}
+
+main.subpage > section.expect { padding-top: 0; }
+.expect { padding: 0; min-height: 0; height: auto; color: var(--sx-text); }
+.expect .pt-film { --scrim: 0.15; }
+.expect .pt-film video { transform: none; object-position: center; }
+.expect .pt-stage .film-controls { z-index: 2; }
+.expect .pt-title,
+.expect .pt-open-lead { text-shadow: none; }
+.expect .pt-open-lead { color: #f6f1ea; }
+
+/* What to expect: built from the same pieces as Patients and Safety.
+   Sections are .between-videos (copy + media), sub-headings use .bs-h .sf-h,
+   and the page closes on .ex-sign. No cards: copy sits straight on the field. */
+.expect-stack {
+  display: grid;
+  gap: clamp(1.75rem, 4svh, 2.75rem);
+}
+#aftercare .between-copy p { max-width: none; }
+.expect-cols {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+.expect-cols p {
+  margin: 0;
+  max-width: 48ch;
+  font-size: var(--type-body);
+  line-height: var(--lead-body);
+  color: rgba(246, 241, 234, 0.86);
+}
+
+/* Pull statements: display type on the same orange bar as .pt-concerns. */
+.expect-aside {
+  display: grid;
+  align-content: center;
+  padding-left: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: inset 2px 0 0 var(--sx-orange);
+}
+.expect-aside-q {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: var(--type-h3);
+  line-height: var(--lead-heading);
+  letter-spacing: var(--track-heading);
+  color: #f6f1ea;
+  text-wrap: balance;
+}
+.expect-aside-q em { color: var(--sx-orange); }
+.expect-aside--tag .expect-aside-q {
+  font-size: var(--type-h2);
+  line-height: var(--lead-title);
+}
+
+.expect-aside-q em,
+.expect-aside-q span { color: var(--sx-orange); font-style: italic; }
+.expect-aside-q .tm { font-size: 0.45em; vertical-align: super; margin-left: 0.06em; font-style: normal; font-family: var(--font-sans); }
+
+.between-copy .expect-note {
+  font-size: var(--type-caption);
+  line-height: var(--lead-small);
+  color: rgba(246, 241, 234, 0.62);
+}
+
+/* Films. Suzy's clip is vertical (1080 x 1920), so it keeps a portrait frame. */
+.expect-film {
+  display: grid;
+  gap: 0.6rem;
+  width: min(100%, 19rem);
+  margin: 0;
+  justify-self: center;
+}
+.expect-film-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #001a3d;
+}
+.expect-film-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Long copy stays left-aligned on phones, like #face-time. */
+@media (max-aspect-ratio: 1/1) {
+  body[data-page="expect"] .between-copy { text-align: left; justify-items: start; }
+}
+@media (min-aspect-ratio: 1/1) {
+  .expect-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .expect-flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .expect-flip > .pt-story { order: -1; }
+  .expect-story { grid-template-columns: 19rem minmax(0, 1fr); }
+  .expect-story > .expect-film { order: -1; justify-self: start; }
+  .between-grid > .expect-aside { grid-column: 1 / -1; }
+}
+
+/* Closer: same .ex-sign as Patients and Safety, with the line under it centred. */
+.subpage-close .bs-lede { margin-inline: auto; text-align: center; }
+
+#providers .provider-suggest {
+  background: #f6f1ea;
+  border: 0;
+  box-shadow: 0 22px 48px -18px rgba(0, 18, 48, 0.62);
+}
+#providers .provider-suggest-head {
+  padding: 0.7rem 0.95rem 0.35rem;
+  color: rgba(0, 43, 99, 0.55);
+  border: 0;
+}
+#providers .provider-suggest-item {
+  border: 0;
+  background: #f6f1ea;
+  box-shadow: inset 0 1px 0 rgba(0, 43, 99, 0.08);
+  color: #002b63;
+}
+#providers .provider-suggest-item small { color: rgba(0, 43, 99, 0.62); }
+#providers .provider-suggest-item:hover,
+#providers .provider-suggest-item.is-cursor { background: rgba(253, 137, 60, 0.18); }
+#providers .provider-empty { color: rgba(246, 241, 234, 0.86); }
+#providers .provider-widen {
+  display: block;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 0;
+  background: transparent;
+  color: #fd893c;
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: var(--weight-strong);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(246, 241, 234, 0.35);
+}
+#providers .provider-widen:hover { background: rgba(255, 255, 255, 0.14); }
+
+.map-zoom {
+  display: grid;
+  margin: 0.75rem 0.75rem 0 0;
+}
+.map-zoom button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: #f6f1ea;
+  color: #002b63;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.map-zoom button + button { box-shadow: inset 0 1px 0 rgba(0, 43, 99, 0.16); }
+.map-zoom button:hover { background: #fd893c; }
+.gm-style .gm-style-cc,
+.gm-style .gmnoprint { font-size: 10px; }
+
+.provider-map-note {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: rgba(14, 38, 82, 0.72);
+}
+
+

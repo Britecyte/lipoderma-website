@@ -1,342 +1,282 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5LXJSVJB"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    </script>
-    <!-- End Google Tag Manager -->
-    <meta charSet="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=overlays-content" />
-    <link rel="icon" href="../images/favicons/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="../images/favicons/favicon-192.png" sizes="192x192" type="image/png" />
-    <link rel="apple-touch-icon" href="../images/favicons/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="../images/logos/lipoderma-logo.svg" />
-    <link rel="stylesheet" href="../css/styles.css?v=20260715e">
-    <title>Lipoderma®—The Science | Britecyte Allogeneic Platform</title>
-    <meta name="description"
-        content="How Britecyte solved adipose immunogenicity to create Lipoderma—a ready-to-use human adipose allograft that restores lost fat with real tissue, not synthetic filler." />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lipoderma" />
-    <meta property="og:title" content="Lipoderma®—The Science | Britecyte Allogeneic Platform" />
-    <meta property="og:description"
-        content="How Britecyte solved adipose immunogenicity to create Lipoderma—a ready-to-use human adipose allograft that restores lost fat with real tissue, not synthetic filler." />
-    <meta property="og:url" content="https://lipoderma.com/science/" />
-    <meta property="og:image" content="https://lipoderma.com/images/campaign-loren.png" />
-    <meta property="og:image:alt" content="Lipoderma campaign photography—natural facial restoration" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lipoderma®—The Science | Britecyte Allogeneic Platform" />
-    <meta name="twitter:description"
-        content="How Britecyte solved adipose immunogenicity to create Lipoderma—a ready-to-use human adipose allograft that restores lost fat with real tissue, not synthetic filler." />
-    <meta name="twitter:image" content="https://lipoderma.com/images/campaign-loren.png" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The science — Lipoderma</title>
+<meta name="description" content="How Britecyte makes allogeneic adipose tissue possible: qualified donor tissue, immunogenicity resolution, and native architecture preserved." />
+<meta name="theme-color" content="#14110f" />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-serif.woff2" crossorigin />
+<link rel="icon" href="../img/logos/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/site.css?v=20261201j" />
+<link rel="stylesheet" href="../css/pages.css?v=20261120w" />
+<link rel="stylesheet" href="../css/glass.css?v=20261124zzb" />
+<link rel="stylesheet" href="../css/motion.css?v=20261114w" />
+<style>
+  .steps { display: grid; gap: 0; border-top: 1px solid var(--hair-light); }
+  .step {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2rem, 4vh, 3rem);
+    border-bottom: 1px solid var(--hair-light);
+  }
+  @media (min-width: 56rem) {
+    .step { grid-template-columns: 6rem minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: start; }
+  }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    line-height: 1;
+    color: var(--flame-deep);
+  }
+  .step h2 {
+    font-family: var(--font-display);
+    font-weight: var(--weight-body);
+    font-size: var(--type-h3);
+    line-height: var(--lead-subhead);
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .step p { font-size: var(--type-body); line-height: var(--lead-body); color: var(--on-light-soft); }
+  .step p + p { margin-top: 0.9rem; }
+
+  .proof {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) { .proof { grid-template-columns: repeat(3, 1fr); } }
+  .proof li {
+    border: 1px solid var(--hair-dark);
+    border-radius: 3px;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background: linear-gradient(160deg, rgba(247,242,235,0.04), rgba(247,242,235,0.01));
+  }
+  .proof strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: var(--weight-body);
+    font-size: var(--type-h2);
+    line-height: 1;
+    color: var(--flame);
+    margin-bottom: 0.75rem;
+  }
+  .proof h3 { font-size: var(--type-small); font-weight: var(--weight-strong); letter-spacing: 0; }
+  .proof p { margin-top: 0.5rem; font-size: var(--type-small); line-height: var(--lead-body); color: var(--on-dark-soft); }
+
+  .metric-grid { display: grid; gap: clamp(1rem, 2.5vw, 1.75rem); grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .metric-grid { grid-template-columns: repeat(3, 1fr); } }
+  .metric {
+    display: grid;
+    gap: 0.75rem;
+    border: 1px solid var(--hair-light);
+    border-radius: 3px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .metric .compare { aspect-ratio: 1 / 1; border-radius: 0; }
+  .metric figcaption {
+    padding: 0 1rem 1.1rem;
+    font-size: var(--type-caption);
+    color: var(--on-light-soft);
+  }
+  .metric figcaption strong { display: block; color: var(--ink); font-size: var(--type-small); margin-bottom: 0.2rem; }
+</style>
+<link rel="stylesheet" href="../css/chrome.css?v=20261202s" />
+<link rel="stylesheet" href="../css/mobile.css?v=3" />
 </head>
+<body data-page="science">
 
-<body class="antialiased">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXJSVJB"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div class="v2-surface min-h-screen">
-        <header class="site-header fixed inset-x-0 top-0 z-50 border-b hairline bg-white/80 backdrop-blur-md">
-            <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-8"><a
-                    aria-label="Lipoderma home" href="../"><img alt="Lipoderma by Britecyte" width="118" height="29"
-                        src="../images/logos/lipoderma-logo.svg" /></a>
-                <nav class="microtype hidden items-center gap-10 md:flex"><a href="../#why"
-                        class="transition-colors hover:text-ink">The science</a><a href="../#glp1"
-                        class="transition-colors hover:text-ink">GLP-1</a><a href="../#results"
-                        class="transition-colors hover:text-ink">Results</a><a href="../#providers"
-                        class="transition-colors hover:text-ink">Providers</a><a href="../#about"
-                        class="transition-colors hover:text-ink">About</a><a href="../#contact"
-                        class="transition-colors hover:text-ink">Contact</a></nav>
-                <div class="flex items-center gap-3"><button type="button" data-scroll-providers
-                        class="bg-ink px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-bronze">Book<span
-                            class="text-flame"> ●</span></button><button type="button"
-                        class="flex h-10 w-10 items-center justify-center p-1 text-ink md:hidden"
-                        aria-label="Toggle menu" aria-expanded="false" data-menu-toggle><svg width="24" height="24"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path class="menu-icon-path" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg></button></div>
-            </div>
-            <nav class="microtype site-header-mobile-nav flex flex-col items-center gap-6 border-t hairline bg-white/95 px-4 py-6 backdrop-blur-md md:hidden"
-                data-mobile-nav aria-label="Mobile"><a href="../#why" class="transition-colors hover:text-ink">The
-                    science</a><a href="../#glp1" class="transition-colors hover:text-ink">GLP-1</a><a
-                    href="../#results" class="transition-colors hover:text-ink">Results</a><a href="../#providers"
-                    class="transition-colors hover:text-ink">Providers</a><a href="../#about"
-                    class="transition-colors hover:text-ink">About</a><a href="../#contact"
-                    class="transition-colors hover:text-ink">Contact</a></nav>
-        </header>
-        <main class="site-main">
-            <section class="science-page-section relative overflow-hidden bg-white py-18 md:py-24"><svg aria-hidden="true"
-                    class="pointer-events-none absolute z-0 text-flame/[0.18] left-6 top-10 h-[min(46vw,19rem)] w-[min(46vw,19rem)]"
-                    viewBox="0 0 220 220" fill="none">
-                    <circle cx="108" cy="112" r="84" stroke="currentColor" stroke-width="2.2"></circle>
-                    <circle cx="108" cy="112" r="56" stroke="currentColor" stroke-width="1.8" opacity="0.85"></circle>
-                    <circle cx="74" cy="80" r="18" fill="currentColor" opacity="0.48"></circle>
-                    <circle cx="152" cy="142" r="24" stroke="currentColor" stroke-width="2" opacity="0.82"></circle>
-                    <path d="M30 154h18M39 145v18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    </path>
-                    <path d="M162 38h16M170 30v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        opacity="0.92"></path>
-                    <circle cx="52" cy="56" r="11" stroke="currentColor" stroke-width="2" opacity="0.9"></circle>
-                </svg><svg aria-hidden="true"
-                    class="pointer-events-none absolute z-0 text-flame/[0.18] right-6 bottom-10 h-[min(46vw,19rem)] w-[min(46vw,19rem)]"
-                    viewBox="0 0 220 220" fill="none">
-                    <circle cx="118" cy="104" r="78" stroke="currentColor" stroke-width="2.2"></circle>
-                    <circle cx="118" cy="104" r="50" stroke="currentColor" stroke-width="1.8" opacity="0.85"></circle>
-                    <circle cx="86" cy="148" r="20" fill="currentColor" opacity="0.45"></circle>
-                    <circle cx="158" cy="68" r="22" stroke="currentColor" stroke-width="2" opacity="0.8"></circle>
-                    <path d="M172 158h16M180 150v16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                    </path>
-                    <path d="M42 44h14M49 37v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        opacity="0.92"></path>
-                    <circle cx="64" cy="168" r="10" stroke="currentColor" stroke-width="2" opacity="0.88"></circle>
-                </svg>
-                <div class="relative z-[1] mx-auto max-w-6xl px-6">
-                    <div class="science-page-intro reveal">
-                        <div>
-                            <p class="microtype mb-3"><span
-                                    class="mr-3 inline-block h-2.5 w-2.5 rounded-full bg-flame align-middle"></span>The
-                                science behind Lipoderma</p>
-                            <h1 class="font-display text-4xl leading-tight md:text-5xl">Real fat tissue.<br /><span
-                                    class="text-bronze-deep">Ready when you are.</span></h1>
-                            <p class="science-page-lead mt-4 max-w-2xl leading-relaxed text-ink-soft">Most fat
-                                restoration today uses autologous tissue—the patient and donor must be the same person.
-                                Britecyte solved the immunogenicity barrier that kept adipose limited to autologous use,
-                                making off-the-shelf allogeneic fat possible without rejection.</p>
-                        </div>
-                        <aside class="border hairline bg-cream p-5 shadow-lift">
-                            <p class="microtype mb-3 text-flame">Why it matters to you</p>
-                            <p class="text-sm leading-relaxed text-ink-soft">Lipoderma is natural adipose tissue—not a
-                                synthetic gel or cross-linked filler. It restores the fat you lost with like-for-like
-                                structure, developed without synthetic agents and implanted by experienced providers.</p>
-                        </aside>
-                    </div>
+<div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
 
-                    <ol class="pathway-grid reveal" aria-label="From donor tissue to patient restoration">
-                        <li class="pathway-step pathway-step--1 border hairline p-5 shadow-lift md:p-6">
-                            <span class="pathway-num font-display" aria-hidden="true">01</span>
-                            <div>
-                                <h2 class="pathway-title font-display">Qualified donor adipose</h2>
-                                <p class="pathway-body">Human adipose tissue is recovered from qualified donors under
-                                    established tissue-banking standards. This provides the biological starting material:
-                                    native fat cells with its extracellular structure intact, before any Britecyte
-                                    processing begins.</p>
-                            </div>
-                        </li>
-                        <li class="pathway-step pathway-step--2 border hairline p-5 shadow-lift md:p-6">
-                            <span class="pathway-num font-display" aria-hidden="true">02</span>
-                            <div>
-                                <h2 class="pathway-title font-display">Immunogenicity resolution</h2>
-                                <p class="pathway-body">Britecyte&#x27;s proprietary, patent-protected process addresses
-                                    the immunogenicity that has historically restricted adipose to autologous use. The
-                                    tissue is processed to enable allogeneic transplantation while preserving native
-                                    architecture—not reduced to a synthetic gel or cross-linked filler.</p>
-                            </div>
-                        </li>
-                        <li class="pathway-step pathway-step--3 border hairline p-5 shadow-lift md:p-6">
-                            <span class="pathway-num font-display" aria-hidden="true">03</span>
-                            <div>
-                                <h2 class="pathway-title font-display">Native allograft</h2>
-                                <p class="pathway-body">The result is a ready-to-use human adipose allograft developed without
-                                    synthetic agents, cross-linkers, or foreign scaffolds. Lipoderma maintains
-                                    like-for-like tissue structure: a biocompatible, off-the-shelf product your
-                                    provider can implant directly. The formula preserves intact adipocytes and
-                                    extracellular matrix in a 90:10 ratio—unmatched in the industry.</p>
-                            </div>
-                        </li>
-                        <li class="pathway-step pathway-step--4 border hairline p-5 shadow-lift md:p-6">
-                            <span class="pathway-num font-display" aria-hidden="true">04</span>
-                            <div>
-                                <h2 class="pathway-title font-display">Patient restoration</h2>
-                                <p class="pathway-body">Experienced providers implant Lipoderma where adipose has been
-                                    lost, restoring the fat that supports healthy, youthful-looking skin in the face,
-                                    hands, and areas affected by volume loss. Over 650 patients have received Britecyte
-                                    allografts to date.</p>
-                            </div>
-                        </li>
-                    </ol>
+<script src="../js/chrome.js?v=20261202i" data-root="../" data-part="header"></script>
 
-                    <div class="platform-outcomes border hairline bg-white p-5 shadow-lift md:p-6 reveal">
-                        <div class="platform-outcomes-copy">
-                            <p class="microtype mb-3"><span
-                                    class="mr-3 inline-block h-2.5 w-2.5 rounded-full bg-flame align-middle"></span>Measurable
-                                outcomes</p>
-                            <h3 class="font-display text-lg leading-snug md:text-xl">Native restoration, visible in the
-                                data.</h3>
-                            <p class="platform-outcomes-lead mt-2 text-sm leading-relaxed text-ink-soft">Restoring
-                                like-for-like adipose tissue changes more than contour. In patients who received
-                                Lipoderma, standardized facial imaging shows movement across wrinkle depth, skin
-                                evenness, and pore visibility—alongside the volume restoration visible in clinical
-                                photography.</p>
-                        </div>
+<main id="main">
 
-                        <figure class="platform-outcomes-portrait">
-                            <img src="../images/platform/portrait-before-after.png"
-                                alt="Clinical before and after portraits showing midface volume restoration" width="1200"
-                                height="600" loading="lazy" decoding="async" />
-                            <figcaption class="platform-outcomes-caption">Representative Lipoderma patient. Before (left)
-                                and after (right).</figcaption>
-                        </figure>
-
-                        <div class="platform-outcomes-metrics" aria-label="Standardized skin analysis metrics">
-                            <figure class="platform-outcomes-metric">
-                                <div class="platform-outcomes-metric-pair">
-                                    <img src="../images/platform/metric-wrinkles-before.png"
-                                        alt="Wrinkle analysis before restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                    <img src="../images/platform/metric-wrinkles-after.png"
-                                        alt="Wrinkle analysis after restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                </div>
-                            </figure>
-                            <figure class="platform-outcomes-metric">
-                                <div class="platform-outcomes-metric-pair">
-                                    <img src="../images/platform/metric-evenness-before.png"
-                                        alt="Skin evenness analysis before restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                    <img src="../images/platform/metric-evenness-after.png"
-                                        alt="Skin evenness analysis after restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                </div>
-                            </figure>
-                            <figure class="platform-outcomes-metric">
-                                <div class="platform-outcomes-metric-pair">
-                                    <img src="../images/platform/metric-pores-before.png"
-                                        alt="Pore visibility analysis before restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                    <img src="../images/platform/metric-pores-after.png"
-                                        alt="Pore visibility analysis after restoration" width="320" height="360"
-                                        loading="lazy" decoding="async" />
-                                </div>
-                            </figure>
-                        </div>
-
-                        <p class="platform-outcomes-note">Imaging analysis from standardized facial photography. Individual
-                            results vary. Additional case documentation available on request.</p>
-                    </div>
-
-                    <div class="platform-proof reveal">
-                        <div class="border hairline bg-white p-5 shadow-lift md:p-6">
-                            <h3 class="font-display text-lg leading-snug">Proven in patients</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-soft">Lipoderma has been successfully
-                                implanted in 650+ patients with a strong safety profile across a growing provider
-                                network.</p>
-                        </div>
-                        <div class="border hairline bg-white p-5 shadow-lift md:p-6">
-                            <h3 class="font-display text-lg leading-snug">Rigorous screening and processing</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-soft">Donor tissue is carefully screened and
-                                processed under strict quality and safety standards—the same discipline that makes
-                                allogeneic transplantation possible in the first place.</p>
-                        </div>
-                        <div class="border hairline bg-white p-5 shadow-lift md:p-6">
-                            <h3 class="font-display text-lg leading-snug">Patent-protected platform</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-ink-soft">Core allogeneic adipose technology has
-                                received patent protection, the scientific foundation behind every vial of Lipoderma.</p>
-                        </div>
-                    </div>
-
-                    <div
-                        class="mt-10 grid gap-6 border hairline bg-cream p-5 shadow-lift md:grid-cols-[1.15fr_auto] md:items-center md:p-8 reveal">
-                        <div>
-                            <p class="microtype mb-3"><span
-                                    class="mr-3 inline-block h-2.5 w-2.5 rounded-full bg-flame align-middle"></span>Ready
-                                to explore?</p>
-                            <p class="max-w-2xl leading-relaxed text-ink-soft">Understanding the science is one step.
-                                Start with someone who knows the product—not just the category.</p>
-                        </div>
-                        <button type="button" data-scroll-providers
-                            class="group w-full bg-ink px-8 py-4 text-center text-sm font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-bronze md:w-auto md:whitespace-nowrap">See
-                            our providers<span
-                                class="ml-3 inline-block text-flame transition-transform duration-300 group-hover:translate-x-1">→</span></button>
-                    </div>
-
-                    <p class="mt-8 text-center text-xs text-ink-soft/70 md:text-sm"><a href="../#why"
-                            class="font-medium text-bronze-deep transition-colors hover:text-flame">← Back to overview</a></p>
-                </div>
-            </section>
-        </main>
-        <footer class="relative overflow-hidden border-t hairline bg-white pb-14 pt-18">
-            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-16 -translate-y-full"
-                style="background:linear-gradient(to bottom, transparent, var(--color-ivory))"></div>
-            <div class="footer-shell relative z-[1] mx-auto max-w-6xl px-6">
-                <div class="footer-intro">
-                    <p class="footer-headline font-display text-2xl md:text-3xl">Restored volume should still look like
-                        you.</p>
-                    <div class="footer-intro-sub">
-                        <p class="footer-headline-accent font-display text-2xl text-bronze-deep md:text-3xl">Connect with a provider today.</p>
-                        <p class="microtype footer-tagline">A human adipose allograft by Britecyte.</p>
-                    </div>
-                </div>
-                <div class="footer-meta">
-                    <div class="footer-meta-col">
-                        <img alt="Lipoderma by Britecyte" loading="lazy" width="118" height="29" class="h-7 w-auto"
-                            src="../images/logos/lipoderma-logo.svg" />
-                        <div class="footer-meta-link-groups">
-                            <div class="footer-meta-links">
-                                <p class="microtype">For patients</p>
-                                <a href="https://lipoderma.com" class="footer-meta-link">lipoderma.com</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="footer-meta-col">
-                        <a href="https://britecyte.com" class="inline-block transition-opacity hover:opacity-80"
-                            aria-label="Britecyte"><img alt="Britecyte" loading="lazy" width="1593" height="509"
-                                class="h-7 w-auto md:h-8" src="../images/logos/britecyte-logo.png" /></a>
-                        <div class="footer-meta-link-groups">
-                            <div class="footer-meta-links">
-                                <p class="microtype">Our company</p>
-                                <a href="https://britecyte.com" class="footer-meta-link">britecyte.com</a>
-                                <a href="mailto:brighterlives@britecyte.com"
-                                    class="footer-meta-link">brighterlives@britecyte.com</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="footer-meta-col">
-                        <div class="flex h-7 items-center md:h-8">
-                            <p class="font-display text-xl text-ink">Explore</p>
-                        </div>
-                        <div class="footer-meta-link-groups">
-                            <div class="footer-meta-links">
-                                <a href="../" class="footer-meta-link">Home</a>
-                                <a href="../science/" class="footer-meta-link">The science</a>
-                                <a href="../gallery/" class="footer-meta-link">Gallery</a>
-                                <a href="../#providers" class="footer-meta-link">Providers</a>
-                                <a href="../#about" class="footer-meta-link">About</a>
-                                <a href="../#contact" class="footer-meta-link">Contact</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="footer-meta-col">
-                        <div class="flex h-7 items-center md:h-8">
-                            <p class="font-display text-xl text-ink">Social</p>
-                        </div>
-                        <div class="footer-meta-link-groups">
-                            <div class="footer-meta-links">
-                                <a href="https://www.instagram.com/restorewithlipoderma/" target="_blank" rel="noopener noreferrer"
-                                    class="footer-meta-link" aria-label="Lipoderma on Instagram">Instagram</a>
-                                <a href="https://www.youtube.com/@lipoderma" target="_blank" rel="noopener noreferrer"
-                                    class="footer-meta-link" aria-label="Lipoderma on YouTube">YouTube</a>
-                                <a href="https://www.linkedin.com/company/britecyte-inc" target="_blank" rel="noopener noreferrer"
-                                    class="footer-meta-link" aria-label="Britecyte on LinkedIn">LinkedIn</a>
-                                <a href="https://www.facebook.com/profile.php?id=61584636432174" target="_blank" rel="noopener noreferrer"
-                                    class="footer-meta-link" aria-label="Britecyte on Facebook">Facebook</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p class="text-xs leading-relaxed text-ink-soft/60">Lipoderma is administered only by licensed
-                    physicians. Individual results vary. This site is for informational purposes and is not medical
-                    advice; consult a qualified provider to determine whether Lipoderma is right for you.<!-- --> ©
-                    <!-- -->2026<!-- --> <!-- -->Britecyte, Inc. All rights reserved.
-                </p>
-            </div>
-        </footer>
+  <section class="page-head" data-theme="light" aria-labelledby="sci-title">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Lipoderma</a> <span aria-hidden="true">/</span> <span>The science</span>
+      </nav>
+      <h1 class="page-title" id="sci-title">
+        Real tissue.<br><em>Ready when you are.</em>
+      </h1>
+      <p class="page-lede">
+        Almost all fat restoration today is autologous — the patient is their own donor. Britecyte
+        solved the barrier that kept adipose tissue limited to that, which is what makes an
+        off-the-shelf allograft possible.
+      </p>
     </div>
-    <script type="module" src="../js/main.js?v=20260715f"></script>
-</body>
+  </section>
 
+  <section class="section section--bone" data-theme="light" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="display h2 reveal" id="steps-title" style="margin-top:1.5rem">
+            Four steps from<br>donor to <span class="serif-italic" style="color:var(--flame-deep)">patient.</span>
+          </h2>
+        </div>
+        <p class="muted reveal" style="max-width:44ch">
+          The technology isn't a formulation. It's a process that removes what the immune system
+          objects to while leaving the tissue's own architecture intact.
+        </p>
+      </div>
+
+      <div class="steps reveal">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h2>Qualified donor tissue</h2>
+          <div>
+            <p>Human adipose tissue is recovered from qualified donors under established tissue-banking
+               standards — the biological starting material, with native fat cells and extracellular
+               structure intact before any processing begins.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num">02</span>
+          <h2>Immunogenicity resolved</h2>
+          <div>
+            <p>Britecyte's proprietary, patent-protected process addresses the immunogenicity that has
+               historically restricted adipose to autologous use.</p>
+            <p>The tissue is processed to permit allogeneic transplantation while preserving native
+               architecture — not reduced to a synthetic gel or cross-linked filler.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num">03</span>
+          <h2>A native allograft</h2>
+          <div>
+            <p>The result is a ready-to-use human adipose allograft developed without synthetic agents,
+               cross-linkers, or foreign scaffolds.</p>
+            <p>Intact adipocytes and extracellular matrix are preserved in a 90:10 ratio — a structure
+               that behaves like the tissue it's replacing, because it is that tissue.</p>
+          </div>
+        </article>
+
+        <article class="step">
+          <span class="step-num">04</span>
+          <h2>Restoration in the patient</h2>
+          <div>
+            <p>Providers place Lipoderma where adipose has been lost, restoring the support beneath
+               healthy-looking skin in the face, hands, and other areas affected by volume loss.</p>
+            <p>More than 650 patients have received Britecyte allografts to date.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" data-theme="light" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="display h2 reveal" id="proof-title" style="margin-top:1.5rem">
+            Not a concept.<br><span class="serif-italic">A platform.</span>
+          </h2>
+        </div>
+      </div>
+      <ul class="proof reveal">
+        <li>
+          <strong>650+</strong>
+          <h3>Patients treated</h3>
+          <p>Lipoderma and its predecessor products have been implanted across a growing provider
+             network, with a strong safety profile to date.</p>
+        </li>
+        <li>
+          <strong>Patented</strong>
+          <h3>Platform technology</h3>
+          <p>Core allogeneic adipose technology has received patent protection — the foundation behind
+             every vial.</p>
+        </li>
+        <li>
+          <strong>90:10</strong>
+          <h3>Native architecture</h3>
+          <p>Intact adipocytes and extracellular matrix preserved, rather than dissolved and rebuilt
+             from a formulation.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--bone-2" data-theme="light" aria-labelledby="metrics-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="display h2 reveal" id="metrics-title" style="margin-top:1.5rem">
+            Visible in the <span class="serif-italic" style="color:var(--flame-deep)">data.</span>
+          </h2>
+        </div>
+        <p class="muted reveal" style="max-width:44ch">
+          Standardized facial imaging across treated patients shows movement in wrinkle depth, skin
+          evenness, and pore visibility — alongside the volume restoration visible in clinical
+          photography.
+        </p>
+      </div>
+
+      <div class="metric-grid">
+        <figure class="metric compare-card reveal">
+          <div class="compare" data-compare>
+            <div class="ph compare-before" style="--ar:4 / 3" role="img" aria-label="Image placeholder: Before photo"><span>Before photo<small>Image TBD</small></span></div>
+            <div class="ph compare-after" style="--ar:4 / 3" role="img" aria-label="Image placeholder: After photo"><span>After photo<small>Image TBD</small></span></div>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag--before">Before</span>
+            <span class="compare-tag compare-tag--after">After</span>
+            <input type="range" min="0" max="100" value="50" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+          </div>
+          <figcaption><strong>Wrinkle depth</strong>Standardized facial imaging, representative patient.</figcaption>
+        </figure>
+
+        <figure class="metric compare-card reveal">
+          <div class="compare" data-compare>
+            <div class="ph compare-before" style="--ar:4 / 3" role="img" aria-label="Image placeholder: Before photo"><span>Before photo<small>Image TBD</small></span></div>
+            <div class="ph compare-after" style="--ar:4 / 3" role="img" aria-label="Image placeholder: After photo"><span>After photo<small>Image TBD</small></span></div>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag--before">Before</span>
+            <span class="compare-tag compare-tag--after">After</span>
+            <input type="range" min="0" max="100" value="50" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+          </div>
+          <figcaption><strong>Skin evenness</strong>Standardized facial imaging, representative patient.</figcaption>
+        </figure>
+
+        <figure class="metric compare-card reveal">
+          <div class="compare" data-compare>
+            <div class="ph compare-before" style="--ar:4 / 3" role="img" aria-label="Image placeholder: Before photo"><span>Before photo<small>Image TBD</small></span></div>
+            <div class="ph compare-after" style="--ar:4 / 3" role="img" aria-label="Image placeholder: After photo"><span>After photo<small>Image TBD</small></span></div>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <span class="compare-tag compare-tag--before">Before</span>
+            <span class="compare-tag compare-tag--after">After</span>
+            <input type="range" min="0" max="100" value="50" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+          </div>
+          <figcaption><strong>Pore visibility</strong>Standardized facial imaging, representative patient.</figcaption>
+        </figure>
+      </div>
+
+      <p class="note-band">
+        Imaging analysis from standardized facial photography. Additional
+        case documentation is available on request.
+      </p>
+    </div>
+  </section>
+
+  <section class="closing" data-theme="light">
+    <div class="wrap closing-inner">
+      <h2>Understanding the science is one step.<br><span class="serif-italic" style="color:var(--flame)">The next one is a person.</span></h2>
+      <p>Start with someone who knows the product, not just the category.</p>
+      <div class="closing-actions">
+        <a class="btn" href="../#providers">Find a provider</a>
+        <a class="btn btn--ghost" href="../gallery/">See outcomes</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=20261202i" data-root="../" data-part="footer"></script>
+
+<script type="module" src="../js/science.js?v=20261120a"></script>
+<script type="module" src="../js/motion.js?v=20261104b"></script>
+</body>
 </html>

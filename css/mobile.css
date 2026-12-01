@@ -1,0 +1,32 @@
+/* Phone-size legibility and tap targets. Loaded last, so it only raises minimums.
+   Body copy uses the column. A narrow measure stays only where the type sits on a video. */
+@media (max-width: 40rem) {
+  .between-copy p,
+  #faq .faq-intro,
+  #faq .faq-a p,
+  .pt-fat .pt-cols p,
+  .pt-ask .pt-cols p,
+  .pt-glow-body,
+  .brief-section .bs-lede,
+  .ex-copy p,
+  .sf-head-copy,
+  .sf-close-copy p,
+  #product .lede,
+  #product .body-copy,
+  .page-lede,
+  .body-copy,
+  .body-copy p {
+    max-width: none;
+  }
+  .btn, .p-btn, .filter-btn, button.btn { font-size: 0.8125rem; min-height: 44px; }
+  .compare-tag, .case-region, .rc-tag, .pt-count, figcaption, small { font-size: 0.75rem; }
+  .site-footer h3, footer h3 { font-size: 0.75rem; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .site-footer a, footer a, .faq-link, .arrow-link { display: inline-block; padding-block: 0.65rem; }
+  .hero-links a, .brief-links a { display: inline-block; padding-block: 0.7rem; }
+  input, select, textarea { font-size: 16px; min-height: 44px; }
+  body .btn, body .p-btn, body button.btn, [data-provider-locate] { font-size: 0.8125rem !important; min-height: 44px; }
+  .hero-find-sub a, .p-btn { display: inline-flex; align-items: center; padding-block: 0.6rem; }
+  label:has(input[type="radio"]), label:has(input[type="checkbox"]) { font-size: 0.8125rem; min-height: 44px; display: inline-flex; align-items: center; }
+  sup.tm { font-size: 0.75em; }
+}
