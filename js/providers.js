@@ -52,11 +52,10 @@ async function loadGoogleMaps() {
 }
 
 // HTML pin so the teardrop in glass.css stays the marker. Google's default pin does not.
-function Pin(maps, position, onClick, label = '', id = '') {
+function Pin(maps, position, onClick, label = '') {
   this.position = new maps.LatLng(position.lat, position.lng);
   this.onClick = onClick;
   this.label = label;
-  this.id = id;
   this.visible = true;
   this.active = false;
   this.div = null;
@@ -69,7 +68,6 @@ function installPin(maps) {
     const div = document.createElement('button');
     div.type = 'button';
     div.className = 'ld-marker';
-    if (this.id) div.dataset.id = this.id;
     if (this.label) {
       div.title = this.label;
       div.setAttribute('aria-label', this.label);
@@ -521,28 +519,17 @@ export async function initProviders() {
         const group = stacks.get(key);
         const label = [p.doctor || p.practice, p.practice && p.doctor ? p.practice : '', [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' — ');
         const pin = new Pin(maps, { lat: p.lat, lng: p.lng }, () => {
-          const person = providers.find((item) => item.id === pin.id);
-          if (!person) return;
-          trackProviderClick('provider_map_marker_select', person);
-          focusProvider(person, { fly: false });
-        }, label, p.id);
+          trackProviderClick('provider_map_marker_select', p);
+          focusProvider(p, { fly: false });
+        }, label);
         pin.stack = group.length;
         pin.stackIndex = group.indexOf(p);
         pin.setMap(gmap);
         markers.set(p.id, pin);
         bounds.extend(pin.position);
       });
-      refreshMarkers(visibleMarkerIds);
-      const shown = visibleMarkerIds
-        ? providers.filter((item) => visibleMarkerIds.has(item.id))
-        : providers;
-      if (shown.length) {
-        const visibleBounds = new maps.LatLngBounds();
-        shown.forEach((item) => visibleBounds.extend({ lat: item.lat, lng: item.lng }));
-        gmap.fitBounds(visibleBounds, 48);
-      } else if (providers.length) {
-        gmap.fitBounds(bounds, 48);
-      }
+      refreshMarkers();
+      if (providers.length) gmap.fitBounds(bounds, 48);
 
       window.addEventListener('resize', refreshMapSize);
       window.addEventListener('orientationchange', refreshMapSize);
@@ -597,11 +584,11 @@ export async function initProviders() {
 
   function focusProvider(p, { fly = true } = {}) {
     if (p && !itemEl(p.id)) {
-      state.picked = true;
+      state.query = '';
+      state.picked = null;
       state.selectedOrigin = null;
       state.reach = 'all';
-      state.query = p.doctor || p.practice || '';
-      if (searchEl) searchEl.value = state.query;
+      if (searchEl) searchEl.value = '';
       renderList({ resetScroll: false });
     }
     setActive(p);
