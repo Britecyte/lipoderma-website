@@ -221,11 +221,11 @@ function initCrossSection(section, detail = false) {
   const STEP_AT = T.stepAt;
   const STAGES = detail
     ? ['Healthy layer', 'Layer thins', 'Lipoderma', 'Donor tissue', 'Volume restored', 'Glow-up era', 'Your body takes over']
-    : ['Healthy layer', 'Layer thins', 'Donor tissue', 'Volume restored', 'Host takes over'];
+    : ['Healthy layer', 'Aging process', 'Lipoderma implantation', 'Day 0 after implantation', 'Weeks to months after implantation'];
   // Time labels (data-timeline). Delete the #cs-time element in the HTML to remove them.
   const TIMES = detail
     ? ['Baseline', 'Over the years', 'Before treatment', 'Day 0 · implantation', 'Day 0 · placed', 'Months 1–6', 'Months 3–6+']
-    : ['Baseline', 'Over the years', 'Day 0 · implantation', 'Day 0 · placed', 'Weeks to months'];
+    : ['Baseline', 'Aging process', 'Lipoderma implantation', 'Day 0 after implantation', 'Weeks to months after implantation'];
   const timeLabel = $('cs-time');
   const dermisPath = $('cs-dermis-path');
   const basementPath = $('cs-basement');
@@ -1024,7 +1024,7 @@ function boot() {
   initContactForm();
   initClubForm();
 
-  import('./providers.js?v=20261201a')
+  import('./providers.js?v=20261202b')
     .then(m => m.initProviders())
     .catch(() => {});
 }

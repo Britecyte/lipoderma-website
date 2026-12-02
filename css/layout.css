@@ -667,10 +667,11 @@ body.no-header main#main > section:not(.hero):not(.reframe-film) { min-height: 0
   height: auto;
   box-sizing: border-box;
   padding: 0.75rem 1rem;
-  align-items: center;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
 }
 #providers .provider-item .p-main { gap: 0.12rem; }
-#providers .provider-item .p-actions { margin-top: 0; flex-wrap: nowrap; }
+#providers .provider-item .p-actions { margin-top: 0.45rem; flex-wrap: wrap; }
 #providers .provider-item .p-actions .p-btn {
   min-width: 4.4rem;
   min-height: 2.05rem;
