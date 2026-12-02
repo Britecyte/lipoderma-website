@@ -2,7 +2,7 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261203c', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261202a', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]

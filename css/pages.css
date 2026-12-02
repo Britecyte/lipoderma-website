@@ -231,6 +231,9 @@ body[data-page="gallery"] .gallery-chapter__lede {
 .case[data-slug="manu-jaw-row"] .case-row figure:nth-child(2) img { transform: scale(1.19) translate(2%, 1%); }
 .case[data-slug="manu-jaw-row"] .case-row figure:nth-child(3) img { transform: scale(1.08) translate(-1%, 0); }
 .case-row figcaption {
+  position: relative;
+  z-index: 2;
+  background: #263252;
   margin: 0;
   padding: 0.35rem 0.5rem 0.5rem;
   text-align: center;
