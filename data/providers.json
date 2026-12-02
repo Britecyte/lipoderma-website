@@ -1006,6 +1006,22 @@
       "address": "135 South Bryn Mawr Avenue, Suite 220, Bryn Mawr, PA 19010"
     },
     {
+      "id": "starkmd-ran-stark-bryn-mawr-pa",
+      "doctor": "Ran Stark",
+      "practice": "StarkMD",
+      "city": "Bryn Mawr",
+      "state": "PA",
+      "phone": "(484) 482-8809",
+      "website": "https://www.starkmdplasticsurgery.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 40.018562,
+      "lng": -75.319868,
+      "verified": true,
+      "address": "135 South Bryn Mawr Avenue, Suite 220, Bryn Mawr, PA 19010"
+    },
+    {
       "id": "davis-facial-plastic-surgery-patrick-davis-beverly-hills",
       "doctor": "Patrick Davis",
       "practice": "Davis Facial Plastic Surgery",

@@ -12,7 +12,7 @@
  * so the testing site never writes into the live site's numbers.
  */
 
-const DATA_URL = new URL('../data/providers.json?v=20261130t', import.meta.url).href;
+const DATA_URL = new URL('../data/providers.json?v=20261202a', import.meta.url).href;
 
 let keyPromise;
 function mapsKey() {
