@@ -47,7 +47,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   max-width: none;
   object-fit: cover;
   object-position: 58% 40%;
-  transform: scale(1.2);
+  transform: scale(1.26);
   transform-origin: 18% 42%;
 }
 .pt-film::after {

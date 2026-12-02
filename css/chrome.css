@@ -944,6 +944,27 @@ main.subpage > section.expect { padding-top: 0; }
   object-fit: cover;
 }
 
+.expect-timeline {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0.5rem 0 0;
+}
+.expect-timeline img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.expect-timeline figcaption {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  font-size: var(--type-caption);
+  line-height: var(--lead-small);
+  color: rgba(246, 241, 234, 0.8);
+  text-align: center;
+}
+
 /* Long copy stays left-aligned on phones, like #face-time. */
 @media (max-aspect-ratio: 1/1) {
   body[data-page="expect"] .between-copy { text-align: left; justify-items: start; }

@@ -1012,7 +1012,6 @@ function boot() {
   loopUntil(document.querySelector('.reframe-unbox'), 46, 9.8);
   const chernoff = document.querySelector('.pt-chernoff');
   if (chernoff instanceof HTMLVideoElement) chernoff.muted = true;
-  loopUntil(chernoff, 42, 24);
   initReveal();
   document.querySelectorAll('[data-cross-section]').forEach((s) => initCrossSection(s, s.hasAttribute('data-detail')));
   initDoors();
