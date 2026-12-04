@@ -699,6 +699,14 @@ function readCampaignUtms() {
   try { stored = JSON.parse(sessionStorage.getItem(UTM_STORAGE_KEY) || '{}') || {}; } catch (_) {}
   const params = new URLSearchParams(window.location.search);
   let changed = false;
+  const shortSources = { ig: 'instagram', fb: 'facebook', tt: 'tiktok' };
+  Object.entries(shortSources).forEach(([code, source]) => {
+    if (!params.has(code)) return;
+    stored.utm_source = source;
+    stored.utm_medium = 'social';
+    stored.utm_campaign = 'bio';
+    changed = true;
+  });
   UTM_KEYS.forEach((key) => {
     const val = params.get(key);
     if (val) { stored[key] = val.trim(); changed = true; }
