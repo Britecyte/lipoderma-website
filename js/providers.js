@@ -24,7 +24,10 @@ function mapsKey() {
   return keyPromise;
 }
 
-const ANALYTICS_ENDPOINT = window.LIPODERMA_PROVIDER_ANALYTICS_ENDPOINT || '';
+const ANALYTICS_ENDPOINT = window.LIPODERMA_PROVIDER_ANALYTICS_ENDPOINT ||
+  ((location.hostname === 'lipoderma.com' || location.hostname === 'www.lipoderma.com')
+    ? 'https://www.launchpad.lipoderma.com/provider-directory/events'
+    : '');
 
 let mapsPromise = null;
 async function loadGoogleMaps() {
@@ -126,6 +129,19 @@ function providerLabel(p) {
   return [p.doctor, p.practice].filter(Boolean).join(' · ');
 }
 
+function storedCampaign() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem('lipoderma_utm') || '{}') || {};
+    const campaign = {};
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
+      if (stored[key]) campaign[key] = stored[key];
+    });
+    return campaign;
+  } catch (_) {
+    return {};
+  }
+}
+
 function trackProviderClick(eventName, p) {
   if (!ANALYTICS_ENDPOINT || !p?.id) return;
   fetch(ANALYTICS_ENDPOINT, {
@@ -140,6 +156,7 @@ function trackProviderClick(eventName, p) {
         provider_id: p.id,
         provider_label: providerLabel(p),
         page_path: window.location.pathname || '/',
+        ...storedCampaign(),
       }],
     }),
   }).catch(() => {});

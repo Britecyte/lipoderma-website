@@ -725,7 +725,9 @@ function initCampaignTracking() {
 const SITE_ANALYTICS_ENDPOINT =
   window.LIPODERMA_PROVIDER_ANALYTICS_ENDPOINT ||
   window.BRITECYTE_ANALYTICS_ENDPOINT ||
-  '';
+  ((location.hostname === 'lipoderma.com' || location.hostname === 'www.lipoderma.com')
+    ? 'https://www.launchpad.lipoderma.com/provider-directory/events'
+    : '');
 
 function analyticsSlug(value) {
   return String(value || '')
@@ -735,10 +737,25 @@ function analyticsSlug(value) {
     .slice(0, 80);
 }
 
+function campaignForEvent() {
+  const utms = { ...readCampaignUtms() };
+  if (utms.utm_source) return utms;
+  const ref = document.referrer || '';
+  const inferred = [
+    [/instagram\.com/i, 'instagram'],
+    [/facebook\.com|fb\.com/i, 'facebook'],
+    [/tiktok\.com/i, 'tiktok'],
+    [/t\.co|twitter\.com|(^|\.)x\.com/i, 'x'],
+    [/linkedin\.com/i, 'linkedin'],
+  ].find(([pattern]) => pattern.test(ref));
+  if (!inferred) return utms;
+  return { ...utms, utm_source: inferred[1], utm_medium: utms.utm_medium || 'social' };
+}
+
 function trackSiteEvent(eventName, targetId, targetLabel) {
   if (!SITE_ANALYTICS_ENDPOINT || !targetId) return;
 
-  const utms = readCampaignUtms();
+  const utms = campaignForEvent();
   const payload = {
     site_key: 'lipoderma',
     event_name: eventName,
@@ -816,6 +833,7 @@ function initContactForm() {
         }),
       });
       if (!response.ok) throw new Error('contact failed');
+      trackSiteEvent('contact_form_success', 'contact-form', 'Contact form');
       ok.hidden = false;
       form.reset();
       syncUtmFields(form);
