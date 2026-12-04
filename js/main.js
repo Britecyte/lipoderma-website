@@ -841,7 +841,9 @@ function initContactForm() {
         }),
       });
       if (!response.ok) throw new Error('contact failed');
-      trackSiteEvent('contact_form_success', 'contact-form', 'Contact form');
+      const role = (form.querySelector('input[name="role"]:checked') || {}).value || 'unknown';
+      const roleLabel = role === 'provider' ? 'Provider' : (role === 'patient' ? 'Patient' : 'Contact form');
+      trackSiteEvent('contact_form_success', `contact-${role}`, roleLabel);
       ok.hidden = false;
       form.reset();
       syncUtmFields(form);
