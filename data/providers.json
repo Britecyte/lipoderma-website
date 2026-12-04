@@ -1971,6 +1971,22 @@
       "lat": 32.776272,
       "lng": -96.796856,
       "verified": true
+    },
+    {
+      "id": "dental-beauty-wellness-center-jon-hendrickson-trafalgar-in",
+      "doctor": "Jon Hendrickson",
+      "practice": "Dental Beauty Wellness Center",
+      "city": "Trafalgar",
+      "state": "IN",
+      "phone": "(317) 941-1949",
+      "website": "https://dentalbeautywellness.com/",
+      "specialties": [
+        "Lipoderma"
+      ],
+      "lat": 39.480342,
+      "lng": -86.157836,
+      "verified": true,
+      "address": "245 North State Road 135, Trafalgar, IN 46181"
     }
   ]
 }
