@@ -1,26 +1,30 @@
 # Lipoderma
 
-> Lipoderma is a human adipose allograft by Britecyte, Inc. (Frederick, MD): donated fat tissue, processed to preserve its native structure, placed by licensed physicians to restore lost support and volume in the face, neck, and hands.
+> Lipoderma is a human adipose allograft by Britecyte, Inc. (Frederick, MD): donated human fat tissue, processed to preserve its native structure, placed by licensed physicians to restore lost support and volume in the face, neck, and hands.
 
-This is a preview build. Nothing here is medical advice. Lipoderma is administered only by licensed physicians, and individual results vary.
+Nothing here is medical advice. Lipoderma is administered only by licensed physicians, and individual results vary.
 
 ## Pages
-- [Home](https://lipoderma.com/): overview, product, who it is for, results, provider search, FAQ, contact
-- [The science](https://lipoderma.com/science/): how the tissue is processed, donor to patient
-- [Outcomes gallery](https://lipoderma.com/gallery/): before/after cases from treating physicians (placeholders in this build)
+- [Home](https://lipoderma.com/): overview, product, who it is for, results, provider search, contact
+- [Why fat matters](https://lipoderma.com/patients.html): how facial fat loss occurs (including after weight loss or GLP-1 therapy) and how Lipoderma restores lost fat
+- [What to expect](https://lipoderma.com/expect.html): the in-office appointment, recovery, and how results evolve over time
+- [Real results](https://lipoderma.com/gallery/): before-and-after patient outcomes from treating physicians
+- [Fat facts (FAQ)](https://lipoderma.com/faq.html): frequently asked questions about Lipoderma, donor screening, safety, longevity, and pricing
 
 ## Key facts
-- What it is: a human adipose allograft (donated, screened, processed fat tissue)
-- Where it is used: face, neck, hands
-- Where it is available: all 50 states, as an off-the-shelf adipose tissue allograft
-- Difference from fillers: it restores the fat layer itself rather than adding a foreign filler substance
+- What it is: an off-the-shelf human adipose allograft (donated, screened, processed human fat tissue)
+- Where it is used: face, neck, and hands (including under-eyes, temples, midface, jawline, and hands)
+- Where it is available: all 50 states, through a network of licensed physicians
+- Regulatory status: commercially available human tissue product (HCT/P) under Section 361 of the Public Health Service Act, processed through FDA-registered tissue establishments
 - Provider network: searchable on the home page (#providers); data in /data/providers.json
 
 ## Contact
 - Email: brighterlives@britecyte.com
 - Company: https://britecyte.com
 - Instagram: https://www.instagram.com/restorewithlipoderma/
+- YouTube: https://www.youtube.com/@lipoderma
+- Facebook: https://www.facebook.com/LipodermaRestoreWhatsYours/
 
 ## For agents
 - The home page registers WebMCP tools when `navigator.modelContext` exists: find_providers, get_product_summary, get_faq, go_to_section (all read-only except scrolling).
-- FAQ and organization data are published as JSON-LD in the home page head.
+- Organization, WebSite, and FAQ structured data are published as JSON-LD.
