@@ -31,10 +31,10 @@
 <link rel="stylesheet" href="css/site.css?v=20261201j" />
 <link rel="stylesheet" href="css/glass.css?v=20261124zzb" />
 <link rel="stylesheet" href="css/motion.css?v=20261114w" />
-<link rel="stylesheet" href="css/layout.css?v=20261201f" />
+<link rel="stylesheet" href="css/layout.css?v=20261208c" />
 <link rel="stylesheet" href="css/brief.css?v=20261120w" />
 <link rel="stylesheet" href="css/sections.css?v=20261202q" />
-<link rel="stylesheet" href="css/chrome.css?v=20261202y" />
+<link rel="stylesheet" href="css/chrome.css?v=20261208f" />
 <link rel="stylesheet" href="css/mobile.css?v=4" />
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text summary for assistants" />
 <script type="application/ld+json">
@@ -210,7 +210,7 @@
 
   <!-- ── Reframe ──────────────────────────────────────────── -->
   <section class="reframe-film" id="reframe" data-theme="light" aria-labelledby="reframe-title">
-    <video class="reframe-unbox" autoplay muted loop playsinline preload="auto" src="https://media.lipoderma.com/videos/oh-yeah-unboxing.mp4#t=9.8"></video>
+    <video class="reframe-unbox" autoplay muted loop playsinline preload="auto" src="https://media.lipoderma.com/videos/oh-yeah-unboxing.mp4"></video>
     <div class="reframe-overlay wrap">
       <h2 class="display h2" id="reframe-title">Meet <span>Lipoderma</span>.</h2>
       <h2 class="display h2" id="product-title">Restore What's <span>Yours</span>.<sup class="tm">™</sup></h2>
@@ -409,8 +409,8 @@
         </div>
         <div class="contact-form-split">
           <div class="contact-form-row">
-            <label class="contact-form-label" for="contact-location">City, state</label>
-            <input type="text" id="contact-location" name="location" class="contact-form-input" autocomplete="address-level2" placeholder="e.g. Austin, TX" />
+            <label class="contact-form-label" for="contact-location">ZIP code</label>
+            <input type="text" id="contact-location" name="location" class="contact-form-input" inputmode="numeric" autocomplete="postal-code" placeholder="e.g. 21701" maxlength="10" />
           </div>
           <div class="contact-form-row">
             <label class="contact-form-label" for="contact-subject">Subject</label>
@@ -427,7 +427,10 @@
           <label class="contact-form-label" for="contact-message">Message</label>
           <textarea id="contact-message" name="message" rows="2" required class="contact-form-input contact-form-textarea"></textarea>
         </div>
-        <button type="submit" class="btn">Join the F** Club</button>
+        <div class="contact-actions">
+          <button type="submit" class="btn">Join the F** Club</button>
+          <a class="btn" href="https://launchpad.lipoderma.com" target="_blank" rel="noopener" data-become-provider hidden>Become a provider</a>
+        </div>
         <p class="contact-form-success" data-form-success role="status" hidden>Thank you — we’ll be in touch shortly.</p>
         <p class="contact-form-error" data-form-error role="alert" hidden>Please choose patient or provider, then add your name, a valid email, and a message.</p>
       </form>
@@ -435,7 +438,6 @@
         <strong>Britecyte, Inc.</strong>
         <span class="addr-place">Frederick, MD</span>
         <a class="addr-mail" href="mailto:brighterlives@britecyte.com">brighterlives@britecyte.com</a>
-        <a href="https://launchpad.lipoderma.com" target="_blank" rel="noopener">Become a provider</a>
       </address>
     </div>
   </section>
@@ -444,7 +446,7 @@
 
 </main>
 
-<script type="module" src="js/main.js?v=20261204c"></script>
-<script type="module" src="js/motion.js?v=20261124k"></script>
+<script type="module" src="js/main.js?v=20261208b"></script>
+<script type="module" src="js/motion.js?v=20261208c"></script>
 </body>
 </html>

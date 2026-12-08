@@ -43,9 +43,8 @@ body {
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(90% 55% at 78% 8%, rgba(255, 255, 255, 0.16), transparent 62%),
-    radial-gradient(120% 80% at 18% 0%, rgba(120, 168, 230, 0.28), transparent 58%),
-    linear-gradient(165deg, #0a3d78 0%, #002b63 46%, #001428 100%);
+    radial-gradient(140% 70% at 50% -10%, rgba(155, 195, 240, 0.24) 0%, rgba(120, 168, 230, 0.1) 45%, transparent 80%),
+    linear-gradient(175deg, #0d4482 0%, #002b63 48%, #001428 100%);
 }
 .bg-field::before {
   content: "";
@@ -63,9 +62,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background:
-    linear-gradient(118deg, transparent 30%, rgba(255, 255, 255, 0.2) 46%, transparent 62%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, transparent 70%, rgba(0, 8, 24, 0.28));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, transparent 70%, rgba(0, 8, 24, 0.28));
   pointer-events: none;
 }
 .bg-shift {
@@ -76,19 +73,20 @@ body {
 .bg-field i {
   position: absolute;
   border-radius: 50%;
+  filter: blur(60px);
   will-change: transform;
 }
 
 .bg-field i:nth-child(1) {
-  width: 110vmax; height: 70vmax;
-  left: -30vmax; top: -20vh;
-  background: radial-gradient(ellipse at center, rgba(253, 137, 60, 0.34) 0%, rgba(253, 137, 60, 0.12) 38%, transparent 68%);
+  width: 130vmax; height: 90vmax;
+  left: -35vmax; top: -30vh;
+  background: radial-gradient(ellipse at center, rgba(253, 137, 60, 0.3) 0%, rgba(253, 137, 60, 0.12) 45%, transparent 75%);
   animation: drift-a 26s ease-in-out infinite alternate;
 }
 .bg-field i:nth-child(2) {
-  width: 100vmax; height: 80vmax;
-  right: -36vmax; top: 10vh;
-  background: radial-gradient(ellipse at center, rgba(150, 196, 255, 0.32) 0%, rgba(70, 130, 210, 0.1) 42%, transparent 70%);
+  width: 130vmax; height: 95vmax;
+  right: -40vmax; top: -10vh;
+  background: radial-gradient(ellipse at center, rgba(150, 196, 255, 0.22) 0%, rgba(70, 130, 210, 0.08) 48%, transparent 76%);
   animation: drift-b 32s ease-in-out infinite alternate;
 }
 .bg-field i:nth-child(3) {

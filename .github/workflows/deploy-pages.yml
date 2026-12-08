@@ -47,6 +47,8 @@ jobs:
             --exclude 'safety.html' \
             --exclude 'publications.html' \
             --exclude 'science/' \
+            --exclude 'partnerships-preview.html' \
+            --exclude 'background-preview.html' \
             ./ _site/
       - uses: actions/upload-pages-artifact@v3
         with:

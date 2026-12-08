@@ -44,11 +44,13 @@ function initReveal() {
   const heroBits = hero ? [...hero.querySelectorAll('.reveal')] : [];
   const fatWord = hero?.querySelector('[data-fat-reveal]');
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    heroBits.forEach((el, i) => showReveal(el, i));
-    if (fatWord) {
-      fatWord.style.transitionDelay = REDUCED ? '0ms' : `${Math.min(heroBits.length, REVEAL_MAX_STEPS) * REVEAL_STEP + 900}ms`;
-      fatWord.classList.add('is-in');
-    }
+    pinScroll(() => {
+      heroBits.forEach((el, i) => showReveal(el, i));
+      if (fatWord) {
+        fatWord.style.transitionDelay = REDUCED ? '0ms' : `${Math.min(heroBits.length, REVEAL_MAX_STEPS) * REVEAL_STEP + 900}ms`;
+        fatWord.classList.add('is-in');
+      }
+    });
   }));
 
   const items = [...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.hero'));
@@ -810,6 +812,16 @@ function initContactForm() {
   const bad = form.querySelector('[data-form-error]');
   const askedSubject = new URLSearchParams(window.location.search).get('subject');
   if (askedSubject && form.elements.subject) form.elements.subject.value = askedSubject;
+  const become = form.querySelector('[data-become-provider]');
+  const syncRole = () => {
+    const provider = (form.querySelector('input[name="role"]:checked') || {}).value === 'provider';
+    form.classList.toggle('is-provider', provider);
+    if (become) become.hidden = !provider;
+  };
+  form.querySelectorAll('input[name="role"]').forEach((input) => {
+    input.addEventListener('change', syncRole);
+  });
+  syncRole();
   document.querySelectorAll('a[data-subject]').forEach((link) => {
     link.addEventListener('click', () => {
       if (form.elements.subject) form.elements.subject.value = link.dataset.subject;
@@ -846,6 +858,7 @@ function initContactForm() {
       trackSiteEvent('contact_form_success', `contact-${role}`, roleLabel);
       ok.hidden = false;
       form.reset();
+      syncRole();
       syncUtmFields(form);
     } catch (err) {
       bad.hidden = false;
@@ -907,12 +920,31 @@ function initFacts() {
 }
 
 /* ── boot ───────────────────────────────────────────────── */
+/* Seeking a video makes some browsers scroll that video into view. */
+function seekTo(video, time) {
+  if (Math.abs(video.currentTime - time) < 0.05) return;
+  pinScroll(() => { video.currentTime = time; });
+}
+
+function pinScroll(run) {
+  const x = window.scrollX;
+  const y = window.scrollY;
+  if (y < 2) { run(); return; }
+  run();
+  let frames = 0;
+  const pin = () => {
+    if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+    if (frames++ < 10) requestAnimationFrame(pin);
+  };
+  requestAnimationFrame(pin);
+}
+
 function loopUntil(video, end, start = 0) {
   if (!(video instanceof HTMLVideoElement)) return;
   const place = () => {
     const t = video.currentTime;
     if (t >= end || t < start - 0.05) {
-      video.currentTime = start;
+      seekTo(video, start);
       if (video.paused && !video.dataset.hold) video.play().catch(() => {});
     }
   };
@@ -975,14 +1007,14 @@ function initHeroUnbox() {
   if (!(video instanceof HTMLVideoElement)) return;
   const start = 41.5;
   const arm = () => {
-    if (video.currentTime < start) video.currentTime = start;
+    if (video.currentTime < start) seekTo(video, start);
     video.muted = true;
     video.play().catch(() => {});
   };
   video.addEventListener('timeupdate', () => {
-    if (video.duration && video.currentTime >= video.duration - 0.05) video.currentTime = start;
+    if (video.duration && video.currentTime >= video.duration - 0.05) seekTo(video, start);
   });
-  video.addEventListener('ended', () => { video.currentTime = start; video.play().catch(() => {}); });
+  video.addEventListener('ended', () => { seekTo(video, start); video.play().catch(() => {}); });
   if (video.readyState >= 1) arm();
   else video.addEventListener('loadedmetadata', arm, { once: true });
 }
@@ -995,7 +1027,7 @@ function initProductGesture() {
   const play = () => {
     video.muted = true;
     const seek = () => {
-      if (video.currentTime < start || video.currentTime >= end) video.currentTime = start;
+      if (video.currentTime < start || video.currentTime >= end) seekTo(video, start);
     };
     if (video.readyState >= 1) seek();
     else video.addEventListener("loadedmetadata", seek, { once: true });

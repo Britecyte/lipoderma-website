@@ -61,7 +61,10 @@ function clearHeroName() {
   if (need > room) need = Math.max(0, room);
   if (need > 1) {
     const base = parseFloat(getComputedStyle(form).marginTop) || 0;
+    const x = window.scrollX;
+    const y = window.scrollY;
     form.style.marginTop = ((base + need) / box.height * 100) + 'svh';
+    if (y > 2 && (window.scrollX !== x || window.scrollY !== y)) window.scrollTo(x, y);
   }
 }
 

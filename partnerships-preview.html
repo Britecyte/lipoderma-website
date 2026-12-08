@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Social partnerships — local preview</title>
+<link rel="icon" href="img/logos/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/site.css?v=20261201j" />
+<link rel="stylesheet" href="css/glass.css?v=20261124zzb" />
+<link rel="stylesheet" href="css/layout.css?v=20261201f" />
+<link rel="stylesheet" href="css/chrome.css?v=20261202y" />
+<link rel="stylesheet" href="css/mobile.css?v=4" />
+<style>
+  .preview-banner {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0.65rem 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #002b63;
+    background: #fd893c;
+  }
+  .partner-page {
+    min-height: 100vh;
+    display: grid;
+    align-items: center;
+    padding: clamp(2rem, 6vw, 5rem) 1.25rem 4rem;
+  }
+  .partner-wrap {
+    width: min(40rem, 100%);
+    margin-inline: auto;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .partner-intro { color: #f6f1ea; display: grid; gap: 0.6rem; }
+  .partner-intro h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 0.95;
+    font-weight: 400;
+  }
+  .partner-intro p { margin: 0; max-width: 34rem; color: rgba(246, 241, 234, 0.82); }
+  #contact.partner-card-host { display: block; }
+  #contact .contact-card { width: 100%; }
+  .platform-options { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; }
+  .platform-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    color: #f6f1ea;
+  }
+</style>
+</head>
+<body data-page="home">
+<p class="preview-banner">Local preview — this form does not send anything</p>
+<main class="partner-page">
+  <div class="partner-wrap">
+    <div class="partner-intro">
+      <h1 class="display">Create with Lipoderma.</h1>
+      <p>For creators and social teams interested in a partnership. Tell us where you post and what you have in mind.</p>
+    </div>
+    <div id="contact" class="partner-card-host">
+      <form class="contact-card" id="partner-form" novalidate>
+        <p class="contact-card-title">Social partnership</p>
+        <div class="contact-form-split">
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="partner-name">Name</label>
+            <input class="contact-form-input" id="partner-name" name="name" type="text" required autocomplete="name" />
+          </div>
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="partner-email">Email</label>
+            <input class="contact-form-input" id="partner-email" name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="contact-form-split">
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="partner-handle">Handle or profile link</label>
+            <input class="contact-form-input" id="partner-handle" name="handle" type="text" required placeholder="@name or a profile URL" autocomplete="url" />
+          </div>
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="partner-audience">Audience size</label>
+            <select class="contact-form-input" id="partner-audience" name="audience" required>
+              <option value="">Select</option>
+              <option>Under 10k</option>
+              <option>10k–50k</option>
+              <option>50k–250k</option>
+              <option>250k–1M</option>
+              <option>1M+</option>
+            </select>
+          </div>
+        </div>
+        <div class="contact-form-row">
+          <span class="contact-form-label" id="platform-label">Where you post</span>
+          <div class="platform-options" role="group" aria-labelledby="platform-label">
+            <label><input type="checkbox" name="platform" value="Instagram" /> Instagram</label>
+            <label><input type="checkbox" name="platform" value="TikTok" /> TikTok</label>
+            <label><input type="checkbox" name="platform" value="YouTube" /> YouTube</label>
+            <label><input type="checkbox" name="platform" value="Other" /> Other</label>
+          </div>
+        </div>
+        <div class="contact-form-row">
+          <label class="contact-form-label" for="partner-idea">What you want to make</label>
+          <textarea class="contact-form-input contact-form-textarea" id="partner-idea" name="idea" rows="3" required placeholder="A short note on the partnership you have in mind."></textarea>
+        </div>
+        <button class="btn" type="submit">Submit interest</button>
+        <p class="contact-form-success" data-ok role="status" hidden>Got it. In the live version this would go to the team. Nothing was sent.</p>
+        <p class="contact-form-error" data-bad role="alert" hidden>Add your name, a valid email, a handle, an audience size, and a short note.</p>
+      </form>
+    </div>
+  </div>
+</main>
+<script>
+  const form = document.getElementById('partner-form');
+  const ok = form.querySelector('[data-ok]');
+  const bad = form.querySelector('[data-bad]');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    ok.hidden = bad.hidden = true;
+    const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim());
+    const platforms = [...form.querySelectorAll('input[name="platform"]:checked')].map((box) => box.value);
+    const valid = form.name.value.trim() && emailOk && form.handle.value.trim() && form.audience.value && form.idea.value.trim() && platforms.length;
+    if (!valid) { bad.hidden = false; return; }
+    console.log({
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      handle: form.handle.value.trim(),
+      audience: form.audience.value,
+      platforms,
+      idea: form.idea.value.trim(),
+    });
+    ok.hidden = false;
+    form.reset();
+  });
+</script>
+</body>
+</html>
