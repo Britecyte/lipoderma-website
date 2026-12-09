@@ -24,6 +24,7 @@
     { label: 'How it works', to: 'patients', hash: 'structure-detail', nav: false },
     { label: 'Real results', to: 'gallery' },
     { label: 'Fat facts', to: 'faq' },
+    { label: 'Publications', to: 'publications', nav: false },
     { label: 'Get in touch', to: 'home', hash: 'contact' },
     { label: 'Become a provider', href: 'https://launchpad.lipoderma.com', nav: false },
   ];

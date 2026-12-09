@@ -45,7 +45,6 @@ jobs:
             --exclude 'TYPE.md' \
             --exclude 'version-2026-11-02.html' \
             --exclude 'safety.html' \
-            --exclude 'publications.html' \
             --exclude 'science/' \
             --exclude 'partnerships-preview.html' \
             --exclude 'background-preview.html' \
