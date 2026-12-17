@@ -177,10 +177,10 @@
             We've spent decades talking about how to lose it. Maybe it's time we talked about the fat worth keeping.
           </p>
 
-          <form class="hero-find reveal" data-hero-find role="search" aria-label="Find a provider">
+          <form class="hero-find reveal" data-hero-find role="search" aria-label="Find a provider" autocomplete="off">
             <div class="hero-find-row">
               <label class="visually-hidden" for="hero-find-q">City, state, or ZIP</label>
-              <input id="hero-find-q" type="search" name="q" placeholder="City, state, or ZIP" autocomplete="postal-code" />
+              <input id="hero-find-q" type="search" name="q" placeholder="City, state, or ZIP" autocomplete="off" data-1p-ignore data-lpignore="true" />
               <button class="btn" type="submit">Find a provider</button>
             </div>
             <p class="hero-find-sub"><a href="patients.html">Why fat matters</a> · <a href="gallery/">Real results</a> · <a href="faq.html">Fat facts</a></p>
@@ -361,7 +361,7 @@
           <div class="provider-search">
             <label class="visually-hidden" for="provider-search">Search providers</label>
             <input id="provider-search" type="search" placeholder="Provider name, city, state, or ZIP"
-                   autocomplete="off" role="combobox" aria-expanded="false" aria-controls="provider-suggest" data-provider-search />
+                   autocomplete="off" role="combobox" aria-expanded="false" aria-controls="provider-suggest" data-provider-search data-1p-ignore data-lpignore="true" />
             <button type="button" data-provider-locate>Use my location</button>
           </div>
           <div class="provider-suggest" id="provider-suggest" role="listbox" data-provider-suggest hidden></div>
@@ -386,7 +386,7 @@
       <div class="contact-aside">
         <h2 class="display contact-perk" id="closing-title"><span class="serif-italic">Membership has its perks.</span></h2>
       </div>
-      <form class="contact-card reveal" data-contact-form novalidate>
+      <form class="contact-card reveal" data-contact-form novalidate autocomplete="on">
         <p class="contact-card-title">Join The F** Club.</p>
         <fieldset class="contact-role">
           <legend class="visually-hidden">I am a</legend>
@@ -405,17 +405,17 @@
         <div class="contact-form-split">
           <div class="contact-form-row">
             <label class="contact-form-label" for="contact-name">Name</label>
-            <input type="text" id="contact-name" name="name" required class="contact-form-input" autocomplete="name" />
+            <input type="text" id="contact-name" name="name" required class="contact-form-input" autocomplete="section-contact name" />
           </div>
           <div class="contact-form-row">
             <label class="contact-form-label" for="contact-email">Email</label>
-            <input type="email" id="contact-email" name="email" required class="contact-form-input" autocomplete="email" />
+            <input type="email" id="contact-email" name="email" required class="contact-form-input" autocomplete="section-contact email" />
           </div>
         </div>
         <div class="contact-form-split">
           <div class="contact-form-row">
             <label class="contact-form-label" for="contact-location">ZIP code</label>
-            <input type="text" id="contact-location" name="location" class="contact-form-input" inputmode="numeric" autocomplete="postal-code" placeholder="e.g. 21701" maxlength="10" />
+            <input type="text" id="contact-location" name="location" class="contact-form-input" inputmode="numeric" autocomplete="section-contact postal-code" placeholder="e.g. 21701" maxlength="10" />
           </div>
           <div class="contact-form-row">
             <label class="contact-form-label" for="contact-subject">Subject</label>
